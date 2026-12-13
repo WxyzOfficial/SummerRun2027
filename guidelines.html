@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="icon" href="https://wxyzofficial.sirv.com/SummerRun2027/summerrun.png" />
+  <title>Summer KapaligiRun 2027 · Official Guidelines</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --lime: #A8F000;
+      --neon: #7FE600;
+      --vibrant: #32C92F;
+      --deep: #079B37;
+      --gold: #FFD900;
+      --cream: #FFFDE8;
+      --white: #FFFFFF;
+      --shadow-sm: 0 4px 12px rgba(0, 120, 40, 0.10);
+      --shadow-md: 0 15px 35px -8px rgba(0, 100, 30, 0.18);
+      --shadow-lg: 0 30px 50px -15px rgba(0, 80, 20, 0.25);
+      --glass: rgba(255, 253, 232, 0.82);
+      --border-glow: 0 0 0 4px rgba(168, 240, 0, 0.25);
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--cream);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ---------- SUNBURST & DECORATIVE ELEMENTS ---------- */
+    .bg-sunburst {
+      position: fixed;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120vmax;
+      height: 120vmax;
+      background: radial-gradient(circle at 50% 30%,
+        rgba(255, 217, 0, 0.15) 0%,
+        rgba(255, 253, 232, 0.0) 55%,
+        transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-sunburst::after {
+      content: '';
+      position: absolute;
+      top: 30%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80vmax;
+      height: 80vmax;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(168, 240, 0, 0.04) 0deg 12deg,
+        transparent 12deg 24deg
+      );
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .blob-1 {
+      width: 500px; height: 500px;
+      background: var(--lime);
+      bottom: -150px; left: -150px;
+    }
+    .blob-2 {
+      width: 450px; height: 450px;
+      background: var(--vibrant);
+      top: -120px; right: -120px;
+      opacity: 0.25;
+    }
+
+    /* ---------- NAVIGATION ---------- */
+    .nav-bar {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      padding: 0.9rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 2px solid rgba(168, 240, 0, 0.4);
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .logo-area img {
+      height: 44px;
+      width: auto;
+    }
+
+    .logo-area h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--deep), var(--vibrant));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: linear-gradient(95deg, var(--deep), var(--vibrant));
+      border: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: white;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(7, 155, 55, 0.2);
+    }
+
+    .nav-btn i {
+      font-size: 0.9rem;
+    }
+
+    .nav-btn:hover {
+      background: linear-gradient(95deg, #068A2F, #2BB82A);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(7, 155, 55, 0.3);
+    }
+
+    .nav-btn-outline {
+      background: transparent;
+      border: 2px solid var(--vibrant);
+      color: var(--deep);
+      box-shadow: none;
+    }
+
+    .nav-btn-outline:hover {
+      background: var(--vibrant);
+      color: white;
+    }
+
+    .pdf-btn {
+      background: var(--gold);
+      color: #1a3a1a;
+      box-shadow: 0 4px 12px rgba(255, 217, 0, 0.3);
+    }
+
+    .pdf-btn:hover {
+      background: #E6C200;
+      color: #1a3a1a;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero-section {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-radius: 48px;
+      padding: 2rem;
+      border: 1px solid rgba(168, 240, 0, 0.4);
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-section .logo-partners {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-section .logo-partners img {
+      height: 70px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .hero-section h1 {
+      font-size: 2.4rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--deep), var(--vibrant));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.3rem;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-section .subtitle {
+      font-size: 1rem;
+      color: #4a6a4a;
+      font-weight: 600;
+    }
+
+    .hero-section .theme {
+      font-size: 1rem;
+      color: var(--deep);
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-section .tagline {
+      font-size: 0.9rem;
+      color: #6a8a6a;
+      font-style: italic;
+    }
+
+    .hero-section .date-venue {
+      background: rgba(168, 240, 0, 0.15);
+      display: inline-block;
+      padding: 0.5rem 1.8rem;
+      border-radius: 60px;
+      margin-top: 1rem;
+      font-weight: 600;
+      color: var(--deep);
+      border: 1px solid var(--lime);
+      font-size: 0.9rem;
+    }
+
+    .date-venue i {
+      margin-right: 8px;
+      color: var(--vibrant);
+    }
+
+    /* ---------- PDF BUTTON ---------- */
+    .pdf-container {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .btn-pdf {
+      background: linear-gradient(95deg, var(--deep), var(--vibrant));
+      border: none;
+      padding: 0.8rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(7, 155, 55, 0.25);
+    }
+
+    .btn-pdf:hover {
+      background: linear-gradient(95deg, #068A2F, #2BB82A);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(7, 155, 55, 0.35);
+    }
+
+    /* ---------- GUIDELINE CARDS ---------- */
+    .guidelines-section {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-radius: 32px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(168, 240, 0, 0.3);
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--deep);
+      border-left: 6px solid var(--vibrant);
+      padding-left: 1rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title i {
+      color: var(--vibrant);
+      font-size: 1.5rem;
+    }
+
+    .subsection-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--deep);
+      margin: 1.2rem 0 0.8rem 0;
+      padding-left: 0.5rem;
+      border-left: 3px solid var(--gold);
+    }
+
+    .numbered-list {
+      counter-reset: item;
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .numbered-list li {
+      padding: 0.6rem 0;
+      padding-left: 2.5rem;
+      position: relative;
+      color: #1a4a1a;
+      line-height: 1.6;
+      counter-increment: item;
+      font-size: 0.95rem;
+    }
+
+    .numbered-list li::before {
+      content: counter(item) ".";
+      color: var(--vibrant);
+      font-weight: 700;
+      position: absolute;
+      left: 0;
+    }
+
+    .letter-list {
+      list-style: none;
+      padding-left: 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .letter-list li {
+      padding: 0.3rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+      color: #2a5a2a;
+      line-height: 1.5;
+      font-size: 0.9rem;
+    }
+
+    .letter-list li::before {
+      content: "•";
+      color: var(--vibrant);
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+      font-size: 1.2rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+      border-radius: 16px;
+      border: 1px solid #d4e8c0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+    }
+
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid #e0f0d0;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: linear-gradient(135deg, var(--deep), var(--vibrant));
+      color: white;
+      font-weight: 600;
+    }
+
+    tr:hover td {
+      background: #f8fff2;
+    }
+
+    .fee-table td:last-child,
+    .fee-table th:last-child {
+      text-align: center;
+    }
+
+    .footer-note {
+      text-align: center;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 32px;
+      margin-top: 2rem;
+      border: 1px solid rgba(168, 240, 0, 0.4);
+    }
+
+    .footer-note p {
+      color: #4a6a4a;
+      font-style: italic;
+      font-size: 0.9rem;
+    }
+
+    .footer-note i {
+      color: var(--gold);
+      margin: 0 4px;
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 1rem; }
+      .hero-section h1 { font-size: 1.8rem; }
+      .hero-section .logo-partners { flex-direction: column; gap: 0.5rem; }
+      .hero-section .logo-partners img { height: 50px; }
+      .section-title { font-size: 1.2rem; }
+      .nav-bar { flex-direction: column; text-align: center; }
+      .nav-links { justify-content: center; }
+      .guidelines-section { padding: 1.2rem; }
+      .numbered-list li { font-size: 0.85rem; padding-left: 2rem; }
+      th, td { font-size: 0.8rem; padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-sunburst"></div>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<!-- Navigation -->
+<div class="nav-bar">
+  <div class="logo-area">
+    <img src="https://wxyzofficial.sirv.com/SummerRun2027/summerrun.png" alt="Summer KapaligiRun 2027 Logo" />
+    <h1>Summer KapaligiRun 2027</h1>
+  </div>
+  <div class="nav-links">
+    <a href="register.html" class="nav-btn nav-btn-outline"><i class="fas fa-edit"></i> Registration</a>
+    <a href="login.html" class="nav-btn"><i class="fas fa-user-lock"></i> Staff Login</a>
+    <button class="nav-btn pdf-btn" id="viewFullPdfBtn"><i class="fas fa-file-pdf"></i> Full PDF</button>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Hero -->
+  <div class="hero-section">
+    <div class="logo-partners">
+      <img src="https://wxyzofficial.sirv.com/SummerRun2027/KATIG.png" alt="KATIG_LOGO">
+      <img src="https://wxyzofficial.sirv.com/SummerRun2027/WARAYA.png" alt="WARAYA LOGO">
+      <img src="https://wxyzofficial.sirv.com/SummerRun2027/CCYDRRM.png" alt="CCYDRRM LOGO">
+    </div>
+    <h1>CATBALOGAN CITY SUMMER KAPALIGIRUN 2027</h1>
+    <div class="subtitle">Official Guidelines</div>
+    <div class="theme">Organized by: STS / SSAT / SSPC / SSU Alumni Batch 2001</div>
+    <div class="tagline">Co-Organizers: Waray-Waray Youth Advocates (WARAYA), Katig-Manarayaw Dancers, and CYDRRM</div>
+    <div class="date-venue">
+      <i class="fas fa-calendar-alt"></i> May 1, 2027 &nbsp;·&nbsp; <i class="fas fa-map-pin"></i> SSU Main Campus
+      <br>
+      <i class="fas fa-flag-checkered"></i> Race Categories: 5K, 10K, 21K &nbsp;·&nbsp; <i class="fas fa-trophy"></i> Prize Pool: Php 75,000.00
+    </div>
+  </div>
+
+  <!-- PDF download -->
+  <div class="pdf-container">
+    <button class="btn-pdf" id="downloadPdfBtn"><i class="fas fa-download"></i> Download Official Guidelines (PDF)</button>
+  </div>
+
+  <!-- I. General Information -->
+  <div class="guidelines-section">
+    <h2 class="section-title"><i class="fas fa-info-circle"></i> I. General Information</h2>
+    <ol class="numbered-list">
+      <li>The <strong>Catbalogan City Summer KapaligiRun 2027</strong> is a road-running event organized by <strong>STS / SSAT / SSPC / SSU Alumni Batch 2001</strong>, in partnership with <strong>Waray-Waray Youth Advocates (WARAYA)</strong>, <strong>Katig-Manarayaw Dancers</strong>, and <strong>CYDRRM</strong>.</li>
+      <li>The event aims to promote physical fitness, endurance, healthy lifestyles, camaraderie, and community participation through a safe and well-organized running activity.</li>
+      <li>The event shall be held on <strong>May 1, 2027</strong>, with three (3) race categories: <strong>5K, 10K, and 21K</strong>.</li>
+      <li>The event is open to amateur and professional runners, subject to the applicable registration requirements and availability of slots.</li>
+      <li>All participants must complete the prescribed registration process and signify their conformity with these Official Guidelines and the required waiver and undertaking.</li>
+      <li>The Organizing Committee reserves the right to amend, modify, or supplement these Guidelines as may be necessary to ensure the safety, integrity, fairness, and successful conduct of the event.</li>
+    </ol>
+  </div>
+
+  <!-- II. Registration and Participation -->
+  <div class="guidelines-section">
+    <h2 class="section-title"><i class="fas fa-clipboard-list"></i> II. Registration and Participation</h2>
+    
+    <h3 class="subsection-title">A. Registration Period</h3>
+    <ol class="numbered-list">
+      <li>Registration shall be conducted through the official registration channels designated by the Organizing Committee.</li>
+      <li>The early bird registration period shall be available to participants who register on or before <strong>April 1, 2027</strong>.</li>
+      <li>The official opening and closing dates of regular registration, including the final registration deadline, shall be announced through the official communication channels of the Organizing Committee.</li>
+      <li>Registration shall be considered valid only upon completion of the prescribed registration requirements and confirmation by the Organizing Committee.</li>
+    </ol>
+
+    <h3 class="subsection-title">B. Registration Fees</h3>
+    <div class="table-wrap">
+      <table class="fee-table">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Regular Rate</th>
+            <th>Discounted Rate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>5K</td><td>Php 1,200.00</td><td>Php 1,000.00</td></tr>
+          <tr><td>10K</td><td>Php 1,400.00</td><td>Php 1,200.00</td></tr>
+          <tr><td>21K</td><td>Php 1,600.00</td><td>Php 1,400.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="subsection-title">C. Discount Eligibility</h3>
+    <p style="margin-bottom:0.5rem; color:#2a5a2a; font-size:0.95rem;">The discounted registration rates shall be extended to the following:</p>
+    <ol class="numbered-list">
+      <li>Participants of the <strong>2025 Christmas Night Run</strong> organized by SSU Alumni Batch 2001;</li>
+      <li><strong>Graduates</strong> of Samar State University (SSU), Samar State Polytechnic College (SSPC), Samar School of Arts and Trades (SSAT), and Samar Trade School (STS); and</li>
+      <li><strong>Early bird participants</strong> who successfully register on or before <strong>April 1, 2027</strong>.</li>
+    </ol>
+    <p style="margin-top:0.5rem; font-size:0.9rem; font-style:italic; color:#4a7a4a;">Participants claiming discounted rates must provide the necessary information or proof of eligibility as may be required by the Organizing Committee.</p>
+
+    <h3 class="subsection-title">D. Registration Conditions</h3>
+    <ol class="numbered-list">
+      <li>Each participant may register for only one (1) race category: <strong>5K, 10K, or 21K</strong>.</li>
+      <li>Registration fees shall be <strong>non-transferable and non-refundable</strong>, except when otherwise expressly authorized by the Organizing Committee.</li>
+      <li>Participants must provide accurate and complete personal information during registration.</li>
+      <li>The Organizing Committee reserves the right to verify registration details and disqualify registrations containing false, misleading, or fraudulent information.</li>
+      <li>Successful registration constitutes acceptance of these Official Guidelines and the event waiver.</li>
+    </ol>
+
+    <h3 class="subsection-title">E. Race Kit Claiming</h3>
+    <p style="margin-bottom:0.5rem; color:#2a5a2a; font-size:0.95rem;">The schedule, venue, and requirements for race kit claiming shall be announced through the official communication channels of the Organizing Committee. Participants claiming their own race kits must present a valid identification card or proof of registration. Representatives claiming on behalf of registered participants must present the following:</p>
+    <ol class="numbered-list">
+      <li>Authorization letter signed by the registered participant;</li>
+      <li>Photocopy or digital copy of the registered participant's valid identification; and</li>
+      <li>Valid identification of the authorized representative.</li>
+    </ol>
+  </div>
+
+  <!-- III. Race Categories, Routes, and Schedule -->
+  <div class="guidelines-section">
+    <h2 class="section-title"><i class="fas fa-route"></i> III. Race Categories, Routes, and Schedule</h2>
+    
+    <h3 class="subsection-title">A. Official Race Categories and Routes</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Route Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>5K</strong></td><td>SSU Main Campus to SSU Mercedes Campus</td></tr>
+          <tr><td><strong>10K</strong></td><td>SSU Main Campus to STEP North Payao Entrance</td></tr>
+          <tr><td><strong>21K</strong></td><td>SSU Main Campus to Buri Sports Center</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:0.5rem; font-size:0.9rem; font-style:italic; color:#4a7a4a;">The complete official race routes, including designated turnaround points, checkpoints, and finish-line arrangements, shall be published through the official communication channels of the Organizing Committee.</p>
+
+    <h3 class="subsection-title">B. Official Race Schedule</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Assembly Time</th>
+            <th>Gun Start</th>
+            <th>Cut-off Time</th>
+            <th>Maximum Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>5K</td><td>2:00 AM</td><td>4:00 AM</td><td>5:30 AM</td><td>1.5 hours</td></tr>
+          <tr><td>10K</td><td>2:00 AM</td><td>3:30 AM</td><td>6:00 AM</td><td>2.5 hours</td></tr>
+          <tr><td>21K</td><td>2:00 AM</td><td>3:00 AM</td><td>7:30 AM</td><td>4.5 hours</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ol class="numbered-list" style="margin-top:0.8rem;">
+      <li>All participants must report to the designated assembly area at the prescribed assembly time.</li>
+      <li>Participants must be present in their respective starting areas before the scheduled gun start.</li>
+      <li>Participants are expected to complete their respective race categories within the prescribed cut-off times.</li>
+      <li>Runners who fail to complete the race within the prescribed cut-off time may be declared officially timed-out and may be required to discontinue the race upon instruction of race officials.</li>
+      <li>The Organizing Committee reserves the right to implement appropriate race-control measures to ensure participant safety and orderly traffic management.</li>
+    </ol>
+  </div>
+
+  <!-- IV. Participant Inclusions and Entitlements -->
+  <div class="guidelines-section">
+    <h2 class="section-title"><i class="fas fa-box-open"></i> IV. Participant Inclusions and Entitlements</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Inclusions</th>
+            <th>5K</th>
+            <th>10K</th>
+            <th>21K</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Official Race Bib</td><td>YES</td><td>YES</td><td>YES</td></tr>
+          <tr><td>Official Singlet</td><td>YES</td><td>YES</td><td>YES</td></tr>
+          <tr><td>Hydration</td><td>YES</td><td>YES</td><td>YES</td></tr>
+          <tr><td>Meals</td><td>YES</td><td>YES</td><td>YES</td></tr>
+          <tr><td>Finisher Medal</td><td>Acrylic</td><td>Metal</td><td>Metal</td></tr>
+          <tr><td>Ice Cream</td><td>YES</td><td>YES</td><td>YES</td></tr>
+          <tr><td>Finisher Shirt</td><td>—</td><td>YES</td><td>YES</td></tr>
+          <tr><td>Lechon</td><td>—</td><td>Finish Line</td><td>Finish Line and U-Turn</td></tr>
+          <tr><td>Loot Bag</td><td>—</td><td>—</td><td>YES</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ol class="numbered-list" style="margin-top:0.8rem;">
+      <li>Inclusions shall be provided in accordance with the participant's officially registered category.</li>
+      <li>Participants shall not be entitled to inclusions assigned to higher race categories.</li>
+      <li>Distribution of race kits, meals, and other entitlements shall be subject to the procedures established by the Organizing Committee.</li>
+      <li>Finisher shirts, medals, and other category-specific inclusions shall be distributed in accordance with the applicable verification and completion requirements.</li>
+    </ol>
+  </div>
+
+  <!-- V. Race Day Program and Timeline -->
+  <div class="guidelines-section">
+    <h2 class="section-title"><i class="fas fa-clock"></i> V. Race Day Program and Timeline</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Activity / Program Event</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>2:00 AM</td><td>Start of Registration</td></tr>
+          <tr><td>2:20 AM</td><td>Opening Preliminaries (Prayer and National Anthem)</td></tr>
+          <tr><td>2:25 AM</td><td>Opening Message</td></tr>
+          <tr><td>2:30 AM</td><td>Zumba Warm-Up</td></tr>
+          <tr><td>2:45 AM</td><td>Route and Safety Reminders</td></tr>
+          <tr><td>3:00 AM</td><td><strong>GUN START – 21K</strong></td></tr>
+          <tr><td>3:10 AM</td><td>Zumba Warm-Up</td></tr>
+          <tr><td>3:20 AM</td><td>Route and Safety Reminders</td></tr>
+          <tr><td>3:30 AM</td><td><strong>GUN START – 10K</strong></td></tr>
+          <tr><td>3:40 AM</td><td>Zumba Warm-Up</td></tr>
+          <tr><td>4:00 AM</td><td>Route and Safety Reminders</td></tr>
+          <tr><td>4:00 AM</td><td><strong>GUN START – 5K</strong></td></tr>
+          <tr><td>6:00 AM</td><td>AWARDING CEREMONY</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:0.5rem; font-size:0.9rem; font-style:italic; color:#4a7a4a;">The Organizing Committee may adjust the program and activity schedule when necessary, provided that appropriate announcements are made to participants.</p>
+  </div>
+
+  <!-- VI. Runner Conduct and Safety Guidelines -->
+  <div class="guidelines-section">
+    <h2 class="section-title"><i class="fas fa-shield-alt"></i> VI. Runner Conduct and Safety Guidelines</h2>
+    <ol class="numbered-list">
+      <li><strong>Official Race Bib and Headlamp.</strong> All participants must wear their official race bibs prominently and visibly on the front of their shirts throughout the race. Participants must also bring and use a flashlight or headlamp to ensure adequate visibility and safety, considering the early morning race schedule.</li>
+      <li><strong>Course Adherence and Marshal Directives.</strong> Runners must strictly follow the designated race routes and obey all instructions issued by race marshals, traffic personnel, safety officers, and other authorized event personnel.</li>
+      <li><strong>Running Etiquette.</strong> Participants must observe proper running etiquette, maintain reasonable spacing, and avoid obstructing or deliberately interfering with other runners.</li>
+      <li><strong>Road and Traffic Caution.</strong> Participants must exercise appropriate caution, particularly along public roads and areas shared with motor vehicles. Runners must remain alert and comply with traffic-control instructions.</li>
+      <li><strong>Emergency Reporting.</strong> Any participant experiencing injury, illness, fatigue, distress, or encountering unsafe conditions must immediately notify the nearest race marshal or event personnel.</li>
+      <li><strong>Mutual Respect and Environmental Protection.</strong> Participants must demonstrate respect toward fellow runners, event personnel, volunteers, residents, and the surrounding environment. Harassment, abusive behavior, offensive language, and acts that endanger others shall not be tolerated.</li>
+      <li><strong>Fitness Assessment and Self-Care.</strong> Participants are encouraged to assess their physical fitness and readiness before joining the event. Anyone experiencing concerning symptoms during the race must immediately stop and seek medical assistance.</li>
+      <li><strong>Pre-Race Preparation.</strong> Participants are advised to obtain sufficient rest before race day, perform appropriate warm-up exercises, maintain proper hydration, and consume suitable meals before the race.</li>
+      <li><strong>Use of Headphones and Earphones.</strong> The use of headphones or earphones while running is strongly discouraged to maintain awareness of surrounding traffic, other runners, and instructions from race marshals.</li>
+      <li><strong>Prohibited Conduct and Substances.</strong> The use of prohibited or performance-enhancing substances is strictly prohibited. Any participant found engaging in prohibited conduct may be disqualified.</li>
+    </ol>
+    <p style="margin-top:0.5rem; font-size:0.9rem; font-style:italic; color:#4a7a4a;">Violation of these rules may result in a warning, removal from the race, or immediate disqualification, depending on the nature and gravity of the violation.</p>
+  </div>
+
+  <!-- VII. Route, Hydration, and Aid Stations -->
+  <div class="guidelines-section">
+    <h2 class="section-title"><i class="fas fa-tint"></i> VII. Route, Hydration, and Aid Stations</h2>
+    <ol class="numbered-list">
+      <li>The official race routes shall be communicated through the official communication channels of the Organizing Committee prior to the event.</li>
+      <li>Water and hydration stations shall be strategically positioned along the designated race routes to ensure that participants have access to adequate hydration.</li>
+      <li>Medical assistance and designated aid stations shall be positioned at appropriate locations along the race routes and at the start and finish areas.</li>
+      <li>Participants are encouraged to bring their own hydration equipment, such as hydration belts or handheld water bottles, when necessary.</li>
+      <li>Participants must observe proper waste disposal practices and shall not litter along the race routes.</li>
+    </ol>
+  </div>
+
+  <!-- VIII. Medical and Emergency Protocols -->
+  <div class="guidelines-section">
+    <h2 class="section-title"><i class="fas fa-ambulance"></i> VIII. Medical and Emergency Protocols</h2>
+    <ol class="numbered-list">
+      <li>Medical teams, first-aid stations, and emergency response personnel shall be deployed at the event venue and designated locations along the race routes.</li>
+      <li>Ambulances and other appropriate emergency response resources shall be placed on standby to respond to medical emergencies.</li>
+      <li>Participants are encouraged to disclose any pre-existing medical conditions that may affect their ability to safely participate in the event.</li>
+      <li>In case of injury, illness, or other emergencies, participants must immediately notify the nearest race marshal or medical personnel.</li>
+      <li>Individuals who feel unwell, injured, or medically unfit before the race are strongly advised not to participate.</li>
+      <li>Authorized medical personnel shall have the authority to assess and withdraw any participant from the race when continued participation poses a risk to the participant's health or safety.</li>
+      <li>The Organizing Committee may suspend or modify race activities when medical or public safety conditions warrant such action.</li>
+    </ol>
+  </div>
+
+  <!-- IX. Cash Prizes and Podium Awards -->
+  <div class="guidelines-section">
+    <h2 class="section-title"><i class="fas fa-trophy"></i> IX. Cash Prizes and Podium Awards</h2>
+    <p style="margin-bottom:0.8rem; color:#2a5a2a;">The top three (3) male and female finishers in each race category shall receive the following cash prizes:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Placement</th>
+            <th>Male</th>
+            <th>Female</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>5K</td><td>1st Place – Champion</td><td>Php 3,000.00</td><td>Php 3,000.00</td></tr>
+          <tr><td>5K</td><td>2nd Place</td><td>Php 2,000.00</td><td>Php 2,000.00</td></tr>
+          <tr><td>5K</td><td>3rd Place</td><td>Php 1,000.00</td><td>Php 1,000.00</td></tr>
+          <tr><td>10K</td><td>1st Place – Champion</td><td>Php 6,000.00</td><td>Php 6,000.00</td></tr>
+          <tr><td>10K</td><td>2nd Place</td><td>Php 4,000.00</td><td>Php 4,000.00</td></tr>
+          <tr><td>10K</td><td>3rd Place</td><td>Php 2,000.00</td><td>Php 2,000.00</td></tr>
+          <tr><td>21K</td><td>1st Place – Champion</td><td>Php 8,000.00</td><td>Php 8,000.00</td></tr>
+          <tr><td>21K</td><td>2nd Place</td><td>Php 6,000.00</td><td>Php 6,000.00</td></tr>
+          <tr><td>21K</td><td>3rd Place</td><td>Php 4,000.00</td><td>Php 4,000.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:0.5rem; font-size:0.9rem; font-style:italic; color:#4a7a4a;">Awardees shall receive the corresponding medals, certificates, and cash prizes, subject to the official verification of race results.</p>
+
+    <h3 class="subsection-title">A. Special and Novelty Awards</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Special Award Category</th>
+            <th>Cash Prize / Criteria</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Best in Costume – Men</td><td>Php 1,000.00</td></tr>
+          <tr><td>Best in Costume – Women</td><td>Php 1,000.00</td></tr>
+          <tr><td>Best in Costume – LGBTQIA+</td><td>Php 1,000.00</td></tr>
+          <tr><td>Best Couple Runner</td><td>Php 1,000.00</td></tr>
+          <tr><td>Most Attended Run Group</td><td>Php 1,000.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:0.5rem; font-size:0.9rem; font-style:italic; color:#4a7a4a;">The Organizing Committee shall establish the appropriate criteria and verification procedures for the selection of special award recipients.</p>
+
+    <h3 class="subsection-title">B. Awarding Ceremony and Official Race Results</h3>
+    <ol class="numbered-list">
+      <li>The awarding ceremony shall commence at the scheduled time regardless of whether all participants have completed their respective race categories.</li>
+      <li>The awarding of prizes for categories whose official results are not yet available may be conducted separately or at a later time, subject to verification and confirmation by the Organizing Committee.</li>
+      <li>Official race results shall be based on the timing and verification system designated by the Organizing Committee.</li>
+      <li>The Organizing Committee shall have the authority to verify the identity of participants and validate their recorded race times.</li>
+      <li>Any protest or concern regarding race results must be referred to the Organizing Committee for appropriate evaluation and resolution.</li>
+      <li>Decisions of the Organizing Committee concerning race results and award verification shall be final, subject to applicable event procedures.</li>
+    </ol>
+  </div>
+
+  <!-- X. Race Rules and Disqualification -->
+  <div class="guidelines-section">
+    <h2 class="section-title"><i class="fas fa-exclamation-triangle"></i> X. Race Rules and Disqualification</h2>
+    <ol class="numbered-list">
+      <li><strong>Bib Transfer Prohibited.</strong> Race bibs are strictly non-transferable. Participants found running under another person's name or using another participant's race bib shall be automatically disqualified.</li>
+      <li><strong>Unauthorized Participation.</strong> Individuals participating without official registration and valid race bibs shall be considered unauthorized participants and shall not be entitled to race support, medals, certificates, prizes, insurance coverage, or other event benefits.</li>
+      <li><strong>Course Violation.</strong> Participants must complete the entire designated race route. Any runner found taking shortcuts, bypassing checkpoints, or deviating from the official route to gain an unfair advantage shall be disqualified.</li>
+      <li><strong>Unsportsmanlike Conduct.</strong> Any participant engaging in harassment, abusive behavior, deliberate obstruction, or conduct that endangers other runners or event personnel may be immediately disqualified.</li>
+      <li><strong>Failure to Comply with Official Instructions.</strong> Participants who deliberately refuse to follow reasonable instructions issued by race marshals, safety officers, or authorized event personnel may be disqualified.</li>
+      <li><strong>Use of Prohibited Substances.</strong> The use of prohibited or performance-enhancing substances shall constitute grounds for disqualification.</li>
+      <li><strong>Lost or Damaged Bibs.</strong> Lost, stolen, or damaged race bibs shall not automatically be replaced unless expressly approved by the Organizing Committee.</li>
+    </ol>
+    <p style="margin-top:0.5rem; font-size:0.9rem; font-style:italic; color:#4a7a4a;">The Organizing Committee reserves the right to investigate reported violations and impose appropriate sanctions to preserve the fairness and integrity of the competition.</p>
+  </div>
+
+  <!-- XI. Waiver and Liability -->
+  <div class="guidelines-section">
+    <h2 class="section-title"><i class="fas fa-file-signature"></i> XI. Waiver and Liability</h2>
+    <ol class="numbered-list">
+      <li>By registering for the event, participants acknowledge and accept the inherent risks associated with road-running and marathon activities, including physical exertion, fatigue, accidents, injuries, and other unforeseen circumstances.</li>
+      <li>All participants must accomplish and submit the required waiver and undertaking, whether electronically or in printed form, before participating in the event.</li>
+      <li>Participants below eighteen (18) years of age must secure the written consent and signature of their parent or legal guardian on the required waiver.</li>
+      <li>Participants acknowledge their responsibility to assess their physical condition and ensure that they are medically fit to participate.</li>
+      <li>Participants agree to hold harmless the Organizing Committee, sponsors, partners, volunteers, and authorized event personnel from claims arising from risks inherent in the activity, subject to applicable laws.</li>
+    </ol>
+  </div>
+
+  <!-- XII. Baggage Deposit and Personal Belongings -->
+  <div class="guidelines-section">
+    <h2 class="section-title"><i class="fas fa-luggage-cart"></i> XII. Baggage Deposit and Personal Belongings</h2>
+    <ol class="numbered-list">
+      <li>A baggage deposit area may be provided at the event venue for the convenience of participants.</li>
+      <li>Participants are advised not to leave valuable items, cash, jewelry, gadgets, important documents, or other personal valuables in deposited bags.</li>
+      <li>Participants are responsible for safeguarding their personal belongings before, during, and after the event.</li>
+      <li>The Organizing Committee shall not be liable for the loss, theft, or damage of personal belongings, subject to applicable laws.</li>
+    </ol>
+  </div>
+
+  <!-- XIII. Photography, Videography, and Media Release -->
+  <div class="guidelines-section">
+    <h2 class="section-title"><i class="fas fa-camera"></i> XIII. Photography, Videography, and Media Release</h2>
+    <ol class="numbered-list">
+      <li>By participating in the Catbalogan City Summer KapaligiRun 2027, participants acknowledge that photographs, videos, recordings, and other media materials may be captured during the event.</li>
+      <li>Participants grant the Organizing Committee permission to use their photographs, images, likeness, voice, and race results for legitimate promotional, documentation, publicity, and other lawful event-related purposes, subject to applicable data privacy laws.</li>
+      <li>Participants acknowledge that such materials may be published through official websites, social media platforms, publications, and other communication channels of the organizers and event partners.</li>
+      <li>Participants shall signify their consent to the applicable media release provisions through the registration process and event waiver.</li>
+    </ol>
+  </div>
+
+  <!-- XIV. Environmental Responsibility -->
+  <div class="guidelines-section">
+    <h2 class="section-title"><i class="fas fa-leaf"></i> XIV. Environmental Responsibility</h2>
+    <ol class="numbered-list">
+      <li>All participants are encouraged to help maintain the cleanliness and orderliness of the race venue and surrounding areas.</li>
+      <li>Waste materials, including disposable cups, food wrappers, plastic bottles, and other garbage, must be disposed of only in designated waste bins and collection points.</li>
+      <li>Littering along the race routes or within the event venue may be considered a violation of event rules and may result in appropriate sanctions.</li>
+      <li>Participants are encouraged to practice environmental responsibility and support the organizers' efforts to promote a clean, safe, and sustainable event.</li>
+    </ol>
+  </div>
+
+  <!-- XV. General Provisions and Event Policies -->
+  <div class="guidelines-section">
+    <h2 class="section-title"><i class="fas fa-gavel"></i> XV. General Provisions and Event Policies</h2>
+    <ol class="numbered-list">
+      <li><strong>Compliance Agreement.</strong> Registration and participation in the event constitute acknowledgment and acceptance of these Official Guidelines and all additional rules, regulations, and instructions issued by the Organizing Committee.</li>
+      <li><strong>Verification and Integrity.</strong> Participants must provide accurate registration information and comply with all registration, identification, and race-day verification procedures.</li>
+      <li><strong>Safety Measures and Race Modification.</strong> The Organizing Committee reserves the right to implement reasonable safety measures, modify race arrangements, or suspend, postpone, or cancel the event when necessary due to weather conditions, emergencies, public safety concerns, or other circumstances affecting the welfare of participants.</li>
+      <li><strong>Dispute Resolution.</strong> Any concern, complaint, or dispute relating to registration, race conduct, timing, awards, or other event matters shall be referred to the Organizing Committee for appropriate evaluation and resolution.</li>
+      <li><strong>Organizer Authority.</strong> The Organizing Committee shall have the authority to issue additional instructions, implement operational measures, and interpret these Guidelines as may be necessary to ensure the orderly, safe, fair, and successful conduct of the event.</li>
+    </ol>
+  </div>
+
+  <!-- XVI. Force Majeure -->
+  <div class="guidelines-section">
+    <h2 class="section-title"><i class="fas fa-cloud-storm"></i> XVI. Force Majeure</h2>
+    <ol class="numbered-list">
+      <li>The Organizing Committee shall not be held liable for the cancellation, postponement, modification, suspension, or interruption of the event caused by acts of God, severe weather conditions, natural disasters, public emergencies, government directives, civil disturbances, pandemics, or other circumstances beyond its reasonable control.</li>
+      <li>In the event of postponement, cancellation, or modification due to force majeure, the Organizing Committee shall communicate the necessary arrangements and applicable registration fee policy through the official communication channels.</li>
+      <li>Any decision to proceed with, modify, suspend, or cancel the event shall be guided primarily by public safety and the welfare of participants, volunteers, and event personnel.</li>
+    </ol>
+  </div>
+
+  <!-- XVII. Final Provisions -->
+  <div class="guidelines-section">
+    <h2 class="section-title"><i class="fas fa-check-circle"></i> XVII. Final Provisions</h2>
+    <ol class="numbered-list">
+      <li>The Organizing Committee reserves the right to amend, modify, interpret, or supplement these Official Guidelines whenever necessary to ensure the safety, fairness, and successful conduct of the event.</li>
+      <li>All amendments, additional instructions, and official announcements shall be communicated through the designated official communication channels of the Organizing Committee.</li>
+      <li>For inquiries, concerns, and other matters relating to the event, participants may coordinate with the Catbalogan City Summer KapaligiRun 2027 Secretariat through the official communication channels to be announced.</li>
+      <li>These Official Guidelines shall take effect immediately upon publication through the official communication channels of the Organizing Committee.</li>
+      <li>All participants, volunteers, sponsors, partners, and event personnel are expected to observe and comply with these Guidelines.</li>
+    </ol>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-note">
+    <div class="subtitle">Catbalogan City Summer KapaligiRun 2027</div>
+    <div class="theme" style="font-size:0.9rem; color:var(--deep); font-weight:600;">Organized by: STS / SSAT / SSPC / SSU Alumni Batch 2001</div>
+    <p style="margin-top: 0.5rem; font-size: 0.85rem;">For questions, reach out to the Organizing Committee through official communication channels.</p>
+    <p style="font-size: 0.8rem; margin-top: 0.5rem; font-style: normal;"><i class="fas fa-heart"></i> Run with Purpose · Run with Pride</p>
+  </div>
+</div>
+
+<script>
+  const PDF_URL = "https://wxyzofficial.sirv.com/SummerRun2027/Catbalogan_City_Summer_KapaligiRun_2027_Official_Guidelines.pdf";
+
+  document.getElementById('viewFullPdfBtn')?.addEventListener('click', () => window.open(PDF_URL, '_blank'));
+  document.getElementById('downloadPdfBtn')?.addEventListener('click', () => window.open(PDF_URL, '_blank'));
+</script>
+</body>
+</html>

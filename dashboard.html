@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <link rel="icon" href="https://wxyzofficial.sirv.com/SummerRun2027/summerrun.png">
+  <title>SummerRun 2027 · Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    :root {
+      --lime: #A8F000;
+      --neon: #7FE600;
+      --vibrant: #32C92F;
+      --deep: #079B37;
+      --gold: #FFD900;
+      --cream: #FFFDE8;
+      --white: #FFFFFF;
+      --shadow-sm: 0 4px 12px rgba(0, 120, 40, 0.10);
+      --shadow-md: 0 15px 35px -8px rgba(0, 100, 30, 0.18);
+      --shadow-lg: 0 30px 50px -15px rgba(0, 80, 20, 0.25);
+      --glass: rgba(255, 253, 232, 0.85);
+      --border-glow: 0 0 0 4px rgba(168, 240, 0, 0.25);
+    }
+
+    body {
+      background: var(--cream);
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Background Decoration */
+    .bg-sunburst {
+      position: fixed;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120vmax;
+      height: 120vmax;
+      background: radial-gradient(circle at 50% 30%, rgba(255, 217, 0, 0.15) 0%, rgba(255, 253, 232, 0.0) 55%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .blob-1 { width: 500px; height: 500px; background: var(--lime); bottom: -150px; left: -150px; }
+    .blob-2 { width: 450px; height: 450px; background: var(--vibrant); top: -120px; right: -120px; opacity: 0.25; }
+
+    .sidebar {
+      width: 280px;
+      background: linear-gradient(175deg, #068A2F 0%, var(--deep) 100%);
+      backdrop-filter: blur(4px);
+      color: white;
+      position: fixed;
+      height: 100%;
+      transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      z-index: 110;
+      padding: 2rem 1rem;
+      box-shadow: 8px 0 30px rgba(0, 80, 20, 0.25);
+      overflow-y: auto;
+    }
+
+    .sidebar.open { transform: translateX(0); }
+
+    .sidebar .logo-area {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .sidebar .logo-area .logo-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .sidebar .logo-area .logo-wrapper img {
+      height: 50px;
+      width: auto;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+    }
+
+    .sidebar .logo-area h3 {
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.3px;
+      color: #ffffff;
+    }
+
+    .sidebar .logo-area .subtitle {
+      font-size: 0.65rem;
+      opacity: 0.8;
+      font-weight: 400;
+    }
+
+    .sidebar nav { margin-top: 0.5rem; }
+
+    .sidebar nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 20px;
+      margin: 4px 0;
+      border-radius: 50px;
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.2s;
+      font-size: 0.9rem;
+    }
+
+    .sidebar nav a i { width: 20px; text-align: center; font-size: 1rem; }
+
+    .sidebar nav a:hover, .sidebar nav a.active {
+      background: rgba(255,255,255,0.18);
+      color: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transform: translateX(3px);
+    }
+
+    .sidebar nav a.active {
+      background: rgba(255,255,255,0.25);
+      border-left: 4px solid var(--gold);
+    }
+
+    .sidebar nav .logout-link {
+      margin-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      padding-top: 1rem;
+    }
+
+    .sidebar nav .logout-link a { color: rgba(255,200,200,0.8); }
+    .sidebar nav .logout-link a:hover { color: #fca5a5; background: rgba(255,0,0,0.15); }
+
+    .main-content {
+      margin-left: 280px;
+      flex: 1;
+      padding: 1.5rem 2rem;
+      width: calc(100% - 280px);
+      transition: margin 0.3s;
+      position: relative;
+      z-index: 2;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(168, 240, 0, 0.4);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--deep);
+      font-weight: bold;
+    }
+
+    .user-info { display: flex; align-items: center; gap: 1rem; }
+
+    .role-badge {
+      background: linear-gradient(95deg, var(--deep), var(--vibrant));
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: white;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(7, 155, 55, 0.2);
+    }
+
+    .datetime {
+      font-weight: 500;
+      color: #2a5a2a;
+      background: rgba(168, 240, 0, 0.15);
+      padding: 5px 14px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      border: 1px solid var(--lime);
+    }
+
+    .widgets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .widget-card {
+      background: rgba(255,255,255,0.92);
+      padding: 1.5rem;
+      border-radius: 32px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s;
+      border: 1px solid rgba(168, 240, 0, 0.3);
+      backdrop-filter: blur(4px);
+    }
+
+    .widget-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--vibrant);
+    }
+
+    .widget-card h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #4a7a4a;
+      margin-bottom: 0.5rem;
+    }
+
+    .widget-number { font-size: 2.5rem; font-weight: 800; color: var(--deep); }
+    .widget-amount { font-size: 1.8rem; font-weight: 800; color: var(--deep); }
+    .widget-amount .currency { font-size: 1rem; font-weight: 500; color: #4a7a4a; }
+
+    .registrations-panel, .distance-panel, .medical-panel, .payment-panel, .deleted-panel {
+      background: rgba(255,255,255,0.92);
+      border-radius: 32px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 2rem;
+      border: 1px solid rgba(168, 240, 0, 0.3);
+      backdrop-filter: blur(4px);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .panel-header h3 { color: var(--deep); font-weight: 800; font-size: 1.3rem; }
+    .panel-header h3 i { color: var(--vibrant); margin-right: 8px; }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+      align-items: center;
+    }
+
+    .filter-group { display: flex; flex-direction: column; gap: 4px; min-width: 140px; }
+    .filter-group label { font-size: 0.7rem; font-weight: 600; color: #5a7a5a; letter-spacing: 0.5px; }
+
+    .filter-bar input, .filter-bar select {
+      padding: 10px 14px;
+      border-radius: 40px;
+      border: 2px solid #d4e8c0;
+      background: white;
+      font-size: 0.85rem;
+      outline: none;
+      width: 100%;
+      transition: all 0.2s;
+      color: #1a3a1a;
+    }
+
+    .filter-bar input:focus, .filter-bar select:focus {
+      border-color: var(--vibrant);
+      box-shadow: var(--border-glow);
+    }
+
+    .filter-actions { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
+
+    .filter-bar button {
+      background: linear-gradient(95deg, var(--deep), var(--vibrant));
+      border: none;
+      padding: 10px 20px;
+      border-radius: 40px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 4px 12px rgba(7, 155, 55, 0.2);
+    }
+
+    .filter-bar button:hover {
+      background: linear-gradient(95deg, #068A2F, #2BB82A);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(7, 155, 55, 0.3);
+    }
+
+    .clear-filters-btn { background: #9ca3af; box-shadow: none; }
+    .clear-filters-btn:hover { background: #6b7280 !important; }
+    .export-btn { background: var(--gold); color: #1a3a1a; box-shadow: 0 4px 12px rgba(255, 217, 0, 0.3); }
+    .export-btn:hover { background: #E6C200 !important; color: #1a3a1a; }
+    .restore-btn { background: #dcfce7; color: #166534; box-shadow: none; }
+    .restore-btn:hover { background: #bbf7d0; }
+    .permanent-delete-btn { background: #fee2e2; color: #991b1b; box-shadow: none; }
+    .permanent-delete-btn:hover { background: #fecaca; }
+
+    .table-wrapper { overflow-x: auto; border-radius: 28px; border: 1px solid #d4e8c0; }
+
+    table { width: 100%; border-collapse: collapse; background: white; }
+
+    th, td {
+      padding: 14px 10px;
+      text-align: left;
+      border-bottom: 1px solid #e0f0d0;
+      font-size: 0.85rem;
+      color: #1a3a1a;
+    }
+
+    th { background: #f0fce0; font-weight: 700; color: var(--deep); }
+    tr:hover td { background: #f8fff2; }
+
+    .action-btn {
+      background: #f0fce0;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 30px;
+      margin: 0 2px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.7rem;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--deep);
+    }
+
+    .delete-btn { background: #fee2e2; color: #b91c1c; }
+    .delete-btn:hover { background: #fecaca; }
+    .view-btn { background: #dbeafe; color: #1e40af; }
+    .view-btn:hover { background: #bfdbfe; }
+    .paid-btn { background: #dcfce7; color: #166534; }
+    .paid-btn:hover { background: #bbf7d0; }
+    .unpaid-btn { background: #fee2e2; color: #991b1b; }
+    .unpaid-btn:hover { background: #fecaca; }
+    .receipt-btn { background: #fef3c7; color: #92400e; }
+    .receipt-btn:hover { background: #fde68a; }
+
+    .payment-status {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .status-paid { background: #dcfce7; color: #166534; }
+    .status-unpaid { background: #fee2e2; color: #991b1b; }
+
+    .distance-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: rgba(168, 240, 0, 0.2);
+      color: var(--deep);
+    }
+
+    .medical-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .medical-card {
+      background: #f8fff2;
+      border-radius: 20px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border-left: 4px solid #ef4444;
+      transition: transform 0.2s;
+      border: 1px solid #d4e8c0;
+      border-left-width: 4px;
+    }
+
+    .medical-card:hover { transform: translateX(5px); background: #fff; }
+    .medical-card h4 { font-size: 1rem; color: var(--deep); margin-bottom: 0.5rem; font-weight: 700; }
+    .medical-card p { font-size: 0.85rem; color: #4a7a4a; margin: 0.25rem 0; }
+    .medical-condition-text { font-weight: 600; color: #b91c1c; }
+
+    .distance-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid #d4e8c0;
+      padding-bottom: 0.5rem;
+    }
+
+    .distance-tab {
+      background: #f0fce0;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 40px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+      color: var(--deep);
+    }
+
+    .distance-tab.active { background: var(--vibrant); color: white; box-shadow: 0 4px 12px rgba(50, 201, 47, 0.3); }
+    .distance-tab:hover { background: #d4e8c0; }
+
+    .distance-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .distance-card {
+      background: #f8fff2;
+      border-radius: 24px;
+      padding: 1.2rem;
+      border-top: 6px solid var(--vibrant);
+      transition: transform 0.2s;
+      border: 1px solid #d4e8c0;
+      border-top-width: 6px;
+    }
+
+    .distance-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-sm); }
+    .distance-card h4 { font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--deep); font-weight: 800; }
+    .distance-card .member-count { font-size: 0.7rem; color: #5a7a5a; margin-bottom: 0.8rem; }
+    .distance-card ul { list-style: none; max-height: 300px; overflow-y: auto; }
+    .distance-card li { padding: 6px 0; border-bottom: 1px solid #e0f0d0; font-size: 0.8rem; display: flex; justify-content: space-between; align-items: center; }
+
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1rem;
+    }
+
+    .chart-card {
+      background: rgba(255,255,255,0.92);
+      border-radius: 32px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(168, 240, 0, 0.3);
+    }
+
+    .chart-card h4 {
+      margin-bottom: 0.8rem;
+      color: var(--deep);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 20, 0, 0.75);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.2s;
+    }
+
+    .modal-overlay.active { visibility: visible; opacity: 1; }
+
+    .modal-container {
+      background: white;
+      max-width: 600px;
+      width: 90%;
+      border-radius: 48px;
+      padding: 2rem;
+      animation: modalPop 0.25s;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-top: 8px solid var(--vibrant);
+      box-shadow: var(--shadow-lg);
+    }
+
+    @keyframes modalPop {
+      from { transform: scale(0.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-container h3 { color: var(--deep); font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem; }
+    .modal-container p { font-size: 0.9rem; color: #2a5a2a; margin-bottom: 0.5rem; }
+    .modal-container strong { color: var(--deep); }
+
+    .receipt-image {
+      max-width: 100%;
+      max-height: 400px;
+      border-radius: 16px;
+      border: 2px solid #d4e8c0;
+      margin: 1rem 0;
+      object-fit: contain;
+      background: #f8fff2;
+    }
+
+    .receipt-placeholder {
+      padding: 2rem;
+      text-align: center;
+      background: #f8fff2;
+      border-radius: 16px;
+      color: #5a7a5a;
+      border: 2px dashed #d4e8c0;
+      font-weight: 500;
+    }
+
+    .toast-notify {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      z-index: 1200;
+      background: var(--deep);
+      color: white;
+      padding: 14px 28px;
+      border-radius: 60px;
+      font-weight: 600;
+      animation: fadeSlide 0.3s;
+      box-shadow: var(--shadow-md);
+      border-left: 5px solid var(--gold);
+    }
+
+    .toast-notify.error { background: #6a1a1a; border-left-color: #ef4444; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateX(40px);}
+      to { opacity: 1; transform: translateX(0);}
+    }
+
+    @media (max-width: 860px) {
+      .sidebar { transform: translateX(-100%); }
+      .main-content { margin-left: 0; width: 100%; padding: 1rem; }
+      .hamburger { display: block; }
+      .widgets-grid { grid-template-columns: 1fr 1fr; }
+      .distance-cards { grid-template-columns: 1fr; }
+      .distance-tabs { justify-content: center; }
+    }
+
+    @media (max-width: 680px) {
+      .widgets-grid { grid-template-columns: 1fr; }
+      .filter-bar { flex-direction: column; align-items: stretch; }
+      .filter-actions { flex-direction: column; }
+      .panel-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    }
+
+    .empty-state { text-align: center; padding: 3rem; color: #7a9a7a; }
+    .filter-stats {
+      font-size: 0.75rem;
+      color: var(--deep);
+      margin-top: 8px;
+      padding: 6px 14px;
+      background: rgba(168, 240, 0, 0.15);
+      border-radius: 20px;
+      display: inline-block;
+      font-weight: 600;
+    }
+
+    .close-sidebar {
+      display: none;
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 860px) { .close-sidebar { display: block; } }
+
+    .payment-summary { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+
+    .payment-stat {
+      background: #f8fff2;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      border: 1px solid #d4e8c0;
+      font-weight: 500;
+      color: #2a5a2a;
+    }
+
+    .payment-stat strong { color: var(--deep); }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--vibrant); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--deep); }
+
+    .confirm-modal-content { text-align: center; }
+    .confirm-modal-content .icon { font-size: 3.5rem; color: #ef4444; margin-bottom: 0.5rem; }
+    .confirm-modal-content h3 { color: var(--deep); font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .confirm-modal-content p { color: #5a7a5a; margin-bottom: 1.5rem; font-size: 0.95rem; }
+
+    .confirm-modal-content .btn-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    .confirm-modal-content .btn-group button {
+      padding: 10px 28px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .confirm-modal-content .btn-cancel { background: #e2e8f0; color: #4a6a4a; }
+    .confirm-modal-content .btn-cancel:hover { background: #c8dce4; transform: translateY(-2px); }
+    .confirm-modal-content .btn-confirm { background: #ef4444; color: white; box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3); }
+    .confirm-modal-content .btn-confirm:hover { background: #dc2626; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4); }
+
+    .payment-totals {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .payment-total-card {
+      background: #f8fff2;
+      padding: 0.8rem 1rem;
+      border-radius: 16px;
+      border: 1px solid #d4e8c0;
+      text-align: center;
+    }
+
+    .payment-total-card .dist-label { font-weight: 700; color: var(--deep); font-size: 0.85rem; }
+    .payment-total-card .dist-amount { font-weight: 800; font-size: 1.1rem; color: var(--vibrant); }
+    .payment-total-card .dist-count { font-size: 0.7rem; color: #5a7a5a; }
+
+    .deleted-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: #fef3c7;
+      color: #92400e;
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-sunburst"></div>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<div class="sidebar" id="sidebar">
+  <button class="close-sidebar" id="closeSidebarBtn">✕</button>
+  <div class="logo-area">
+    <div class="logo-wrapper">
+      <img src="https://wxyzofficial.sirv.com/SummerRun2027/summerrun.png" alt="SummerRun 2027 Logo" />
+    </div>
+    <h3>SummerRun 2027</h3>
+    <div class="subtitle">Organizer's Dashboard</div>
+  </div>
+  <nav>
+    <a href="#" data-section="dashboard" class="active"><i class="fas fa-chart-pie"></i> Dashboard</a>
+    <a href="#" data-section="payments"><i class="fas fa-credit-card"></i> Payment Verification</a>
+    <a href="#" data-section="medicalConditions"><i class="fas fa-heartbeat"></i> Medical Conditions</a>
+    <a href="#" data-section="statistics"><i class="fas fa-chart-bar"></i> Statistics</a>
+    <a href="#" data-section="deleted"><i class="fas fa-trash-restore"></i> Recently Deleted</a>
+    <div class="logout-link">
+      <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+  </nav>
+</div>
+
+<div class="main-content">
+  <div class="top-bar">
+    <button class="hamburger" id="hamburgerBtn"><i class="fas fa-bars"></i></button>
+    <div class="user-info">
+      <span class="role-badge" id="roleBadge"><i class="fas fa-user-shield"></i> SUMMER KAPALIGI RUN 2027</span>
+      <span class="datetime" id="datetime"></span>
+    </div>
+  </div>
+
+  <!-- DASHBOARD SECTION -->
+  <div id="dashboardSection">
+    <div class="widgets-grid" id="widgetsContainer">
+      <div class="widget-card"><h4>Total Registrants</h4><div class="widget-number">—</div></div>
+      <div class="widget-card"><h4><i class="fas fa-check-circle" style="color:#22c55e;"></i> Paid</h4><div class="widget-number">—</div></div>
+      <div class="widget-card"><h4><i class="fas fa-clock" style="color:#f59e0b;"></i> Under Review</h4><div class="widget-number">—</div></div>
+      <div class="widget-card"><h4><i class="fas fa-money-bill-wave" style="color:#f97316;"></i> Total Expected Fees</h4><div class="widget-amount" id="totalAmountDisplay"><span class="currency">₱</span> —</div></div>
+    </div>
+    
+    <!-- Payment Totals by Distance -->
+    <div class="payment-totals" id="paymentTotalsContainer"></div>
+    
+    <div class="registrations-panel">
+      <div class="panel-header">
+        <h3><i class="fas fa-list-ul"></i> Registrations Management</h3>
+        <span style="font-size:0.75rem; color:#5a7a5a;">Manage all registrations</span>
+      </div>
+      
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label><i class="fas fa-search"></i> Search</label>
+          <input type="text" id="searchNameInput" placeholder="Name, Contact, Ref #, Distance...">
+        </div>
+        
+        <div class="filter-group">
+          <label><i class="fas fa-calendar-alt"></i> Age Range</label>
+          <select id="ageFilterSelect">
+            <option value="all">All Ages</option>
+            <option value="below30">Below 30 (16-29)</option>
+            <option value="above30">Above 30 (30-39)</option>
+            <option value="above40">Above 40 (40-60)</option>
+          </select>
+        </div>
+        
+        <div class="filter-group">
+          <label><i class="fas fa-route"></i> Distance</label>
+          <select id="distanceFilterSelect">
+            <option value="">All Distances</option>
+            <option value="5K">5K</option>
+            <option value="10K">10K</option>
+            <option value="21K">21K</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label><i class="fas fa-credit-card"></i> Payment Status</label>
+          <select id="paymentFilterSelect">
+            <option value="all">All</option>
+            <option value="paid">Paid</option>
+            <option value="unpaid">Under Review</option>
+          </select>
+        </div>
+        
+        <div class="filter-actions">
+          <button id="clearFiltersBtn" class="clear-filters-btn"><i class="fas fa-undo"></i> Clear</button>
+          <button id="exportCsvBtn" class="export-btn"><i class="fas fa-file-csv"></i> Export CSV</button>
+        </div>
+      </div>
+      
+      <div id="filterStats" class="filter-stats"></div>
+      
+      <div class="table-wrapper">
+        <table id="registrationsTable">
+          <thead>
+            <tr><th>Full Name</th><th>Age</th><th>Gender</th><th>Distance</th><th>Shirt</th><th>Contact</th><th>Payment</th><th>Receipt</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="tableBody"><tr><td colspan="9" class="empty-state"><i class="fas fa-spinner fa-spin" style="font-size:1.5rem; display:block; margin-bottom:0.5rem;"></i> Loading registrations...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAYMENT VERIFICATION SECTION -->
+  <div id="paymentsSection" style="display: none;">
+    <div class="payment-panel">
+      <div class="panel-header">
+        <h3><i class="fas fa-credit-card"></i> Payment Verification</h3>
+        <span style="font-size:0.75rem; color:#5a7a5a;">Verify and manage payments</span>
+      </div>
+      <p style="margin-bottom: 1rem; color: #5a7a5a; font-size:0.9rem;">Review payment receipts and mark registrants as paid. Click on "View Receipt" to see the uploaded proof of payment.</p>
+      
+      <div class="payment-summary" id="paymentSummary"></div>
+      <div class="payment-totals" id="paymentTotalsContainer2"></div>
+      
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label><i class="fas fa-search"></i> Search</label>
+          <input type="text" id="paymentSearchInput" placeholder="Name, Contact, Ref #, Distance...">
+        </div>
+        <div class="filter-group">
+          <label><i class="fas fa-credit-card"></i> Payment Status</label>
+          <select id="paymentStatusFilter">
+            <option value="all">All</option>
+            <option value="paid">Paid</option>
+            <option value="unpaid">Under Review</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <button id="clearPaymentFiltersBtn" class="clear-filters-btn"><i class="fas fa-undo"></i> Clear</button>
+        </div>
+      </div>
+      
+      <div id="paymentStats" class="filter-stats"></div>
+      <div id="paymentListContainer" style="margin-top: 1.5rem;"></div>
+    </div>
+  </div>
+
+  <!-- MEDICAL CONDITIONS SECTION -->
+  <div id="medicalConditionsSection" style="display: none;">
+    <div class="medical-panel">
+      <div class="panel-header">
+        <h3><i class="fas fa-heartbeat"></i> Medical Conditions</h3>
+        <span style="font-size:0.75rem; color:#5a7a5a;">Participants with medical conditions</span>
+      </div>
+      <p style="margin-bottom: 1rem; color: #5a7a5a; font-size:0.9rem;">List of all registrants who have declared medical conditions. Please ensure proper accommodations.</p>
+      
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label><i class="fas fa-search"></i> Search</label>
+          <input type="text" id="medicalSearchInput" placeholder="Name, Contact, Ref #, Distance...">
+        </div>
+        <div class="filter-group">
+          <label><i class="fas fa-route"></i> Filter by Distance</label>
+          <select id="medicalDistanceFilter">
+            <option value="all">All Distances</option>
+            <option value="5K">5K</option>
+            <option value="10K">10K</option>
+            <option value="21K">21K</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <button id="clearMedicalFiltersBtn" class="clear-filters-btn"><i class="fas fa-undo"></i> Clear</button>
+          <button id="exportMedicalCsvBtn" class="export-btn"><i class="fas fa-file-csv"></i> Export</button>
+        </div>
+      </div>
+      
+      <div id="medicalStats" class="filter-stats"></div>
+      <div id="medicalListContainer" style="margin-top: 1.5rem;"></div>
+    </div>
+  </div>
+
+  <!-- STATISTICS SECTION -->
+  <div id="statisticsSection" style="display: none;">
+    <div class="stats-container">
+      <div class="chart-card"><h4><i class="fas fa-venus-mars"></i> Gender Distribution</h4><canvas id="genderChart"></canvas></div>
+      <div class="chart-card"><h4><i class="fas fa-route"></i> Distance Popularity</h4><canvas id="distanceChart"></canvas></div>
+      <div class="chart-card"><h4><i class="fas fa-tshirt"></i> Shirt Size Distribution</h4><canvas id="shirtChart"></canvas></div>
+    </div>
+  </div>
+
+  <!-- RECENTLY DELETED SECTION -->
+  <div id="deletedSection" style="display: none;">
+    <div class="deleted-panel">
+      <div class="panel-header">
+        <h3><i class="fas fa-trash-restore"></i> Recently Deleted</h3>
+        <span style="font-size:0.75rem; color:#5a7a5a;">Restore accidentally deleted registrations</span>
+      </div>
+      <p style="margin-bottom: 1rem; color: #5a7a5a; font-size:0.9rem;">Registrations moved here can be restored within 30 days. After 30 days, they will be permanently deleted.</p>
+      
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label><i class="fas fa-search"></i> Search</label>
+          <input type="text" id="deletedSearchInput" placeholder="Name, Contact, Ref #, Distance...">
+        </div>
+        <div class="filter-actions">
+          <button id="clearDeletedFiltersBtn" class="clear-filters-btn"><i class="fas fa-undo"></i> Clear</button>
+        </div>
+      </div>
+      
+      <div id="deletedStats" class="filter-stats"></div>
+      
+      <div class="table-wrapper">
+        <table id="deletedTable">
+          <thead>
+            <tr><th>Full Name</th><th>Age</th><th>Gender</th><th>Distance</th><th>Contact</th><th>Deleted At</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="deletedTableBody"><tr><td colspan="7" class="empty-state"><i class="fas fa-trash" style="font-size:2rem; display:block; margin-bottom:0.5rem; opacity:0.3;"></i> No deleted registrations</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Detail Modal -->
+<div id="detailModal" class="modal-overlay">
+  <div class="modal-container" id="modalContent"></div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div id="deleteConfirmModal" class="modal-overlay">
+  <div class="modal-container confirm-modal-content">
+    <div class="icon"><i class="fas fa-exclamation-triangle"></i></div>
+    <h3>Move to Recently Deleted</h3>
+    <p>This registration will be moved to the "Recently Deleted" section where it can be restored within 30 days.</p>
+    <div class="btn-group">
+      <button class="btn-cancel" id="cancelDeleteBtn"><i class="fas fa-times"></i> Cancel</button>
+      <button class="btn-confirm" id="confirmDeleteBtn"><i class="fas fa-trash"></i> Move to Deleted</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+  import { getFirestore, collection, getDocs, deleteDoc, doc, query, orderBy, updateDoc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBjn2cLYGJph0i9sK1dFdk3faT19NM-he0",
+  authDomain: "summerrun2027.firebaseapp.com",
+  projectId: "summerrun2027",
+  storageBucket: "summerrun2027.firebasestorage.app",
+  messagingSenderId: "697173992219",
+  appId: "1:697173992219:web:bb309bc92ffc45e4cfe9be",
+  measurementId: "G-QRGPMJRB9T"
+};
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  // New fee structure for SummerRun 2027
+  const STANDARD_FEES = { '5K': 1200, '10K': 1400, '21K': 1600 };
+  const DISCOUNTED_FEES = { '5K': 1000, '10K': 1200, '21K': 1400 };
+  const DISTANCES = ['5K', '10K', '21K'];
+
+  let allRegistrations = [];
+  let deletedRegistrations = [];
+  let charts = { gender: null, distance: null, shirt: null };
+  let pendingDeleteId = null;
+
+  const DOM = {
+    dashboardSection: document.getElementById('dashboardSection'),
+    paymentsSection: document.getElementById('paymentsSection'),
+    medicalConditionsSection: document.getElementById('medicalConditionsSection'),
+    statisticsSection: document.getElementById('statisticsSection'),
+    deletedSection: document.getElementById('deletedSection'),
+    tableBody: document.getElementById('tableBody'),
+    deletedTableBody: document.getElementById('deletedTableBody'),
+    widgetsContainer: document.getElementById('widgetsContainer'),
+    totalAmountDisplay: document.getElementById('totalAmountDisplay'),
+    paymentTotalsContainer: document.getElementById('paymentTotalsContainer'),
+    paymentTotalsContainer2: document.getElementById('paymentTotalsContainer2'),
+    searchInput: document.getElementById('searchNameInput'),
+    ageFilter: document.getElementById('ageFilterSelect'),
+    distanceFilter: document.getElementById('distanceFilterSelect'),
+    paymentFilter: document.getElementById('paymentFilterSelect'),
+    exportBtn: document.getElementById('exportCsvBtn'),
+    clearFiltersBtn: document.getElementById('clearFiltersBtn'),
+    filterStatsDiv: document.getElementById('filterStats'),
+    modalOverlay: document.getElementById('detailModal'),
+    modalContent: document.getElementById('modalContent'),
+    medicalSearchInput: document.getElementById('medicalSearchInput'),
+    medicalDistanceFilter: document.getElementById('medicalDistanceFilter'),
+    clearMedicalFiltersBtn: document.getElementById('clearMedicalFiltersBtn'),
+    exportMedicalCsvBtn: document.getElementById('exportMedicalCsvBtn'),
+    medicalListContainer: document.getElementById('medicalListContainer'),
+    medicalStats: document.getElementById('medicalStats'),
+    paymentSearchInput: document.getElementById('paymentSearchInput'),
+    paymentStatusFilter: document.getElementById('paymentStatusFilter'),
+    clearPaymentFiltersBtn: document.getElementById('clearPaymentFiltersBtn'),
+    paymentStats: document.getElementById('paymentStats'),
+    paymentListContainer: document.getElementById('paymentListContainer'),
+    paymentSummary: document.getElementById('paymentSummary'),
+    deleteConfirmModal: document.getElementById('deleteConfirmModal'),
+    confirmDeleteBtn: document.getElementById('confirmDeleteBtn'),
+    cancelDeleteBtn: document.getElementById('cancelDeleteBtn'),
+    deletedSearchInput: document.getElementById('deletedSearchInput'),
+    clearDeletedFiltersBtn: document.getElementById('clearDeletedFiltersBtn'),
+    deletedStats: document.getElementById('deletedStats')
+  };
+
+  function showToast(message, isError = false) {
+    const toast = document.createElement('div');
+    toast.className = 'toast-notify' + (isError ? ' error' : '');
+    toast.innerText = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+  }
+
+  function isPaid(reg) {
+    return reg.paymentStatus === 'paid' || reg.paymentStatus === 'Paid' || reg.paymentStatus === true;
+  }
+
+  function getPaymentStatusBadge(reg) {
+    return isPaid(reg) 
+      ? '<span class="payment-status status-paid"><i class="fas fa-check-circle"></i> Paid</span>'
+      : '<span class="payment-status status-unpaid"><i class="fas fa-clock"></i> Under Review</span>';
+  }
+
+  function getReceiptButton(reg) {
+    if (reg.paymentScreenshotBase64) {
+      return `<button class="action-btn receipt-btn" data-id="${reg.id}"><i class="fas fa-file-image"></i> View</button>`;
+    }
+    return '<span style="color: #9ca3af; font-size:0.7rem;">No receipt</span>';
+  }
+
+  // Calculate payment totals by distance
+  function calculatePaymentTotals(registrations) {
+    const totals = {};
+    DISTANCES.forEach(dist => {
+      totals[dist] = { count: 0, amount: 0, paidCount: 0, paidAmount: 0 };
+    });
+    totals['Total'] = { count: 0, amount: 0, paidCount: 0, paidAmount: 0 };
+
+    registrations.forEach(reg => {
+      const dist = reg.raceCategory || 'Unknown';
+      // Use actual final amount if available, otherwise fallback to standard
+      const fee = reg.finalAmount || STANDARD_FEES[dist] || 0;
+      const paid = isPaid(reg);
+      
+      if (totals[dist]) {
+        totals[dist].count++;
+        totals[dist].amount += fee;
+        if (paid) {
+          totals[dist].paidCount++;
+          totals[dist].paidAmount += fee;
+        }
+      } else {
+        if (!totals['Unknown']) {
+          totals['Unknown'] = { count: 0, amount: 0, paidCount: 0, paidAmount: 0 };
+        }
+        totals['Unknown'].count++;
+        totals['Unknown'].amount += fee;
+        if (paid) {
+          totals['Unknown'].paidCount++;
+          totals['Unknown'].paidAmount += fee;
+        }
+      }
+      
+      totals['Total'].count++;
+      totals['Total'].amount += fee;
+      if (paid) {
+        totals['Total'].paidCount++;
+        totals['Total'].paidAmount += fee;
+      }
+    });
+
+    return totals;
+  }
+
+  function renderPaymentTotals(containerId, registrations) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    
+    const totals = calculatePaymentTotals(registrations);
+    let html = '';
+    
+    DISTANCES.forEach(dist => {
+      const data = totals[dist] || { count: 0, amount: 0, paidCount: 0, paidAmount: 0 };
+      html += `
+        <div class="payment-total-card">
+          <div class="dist-label">${dist}</div>
+          <div class="dist-amount">₱${data.amount.toLocaleString()}</div>
+          <div class="dist-count">${data.count} registrants · ${data.paidCount} paid</div>
+        </div>
+      `;
+    });
+    
+    if (totals['Unknown'] && totals['Unknown'].count > 0) {
+      const data = totals['Unknown'];
+      html += `
+        <div class="payment-total-card" style="border-color:#f59e0b; background:#fffbeb;">
+          <div class="dist-label">⚠️ Unknown</div>
+          <div class="dist-amount">₱${data.amount.toLocaleString()}</div>
+          <div class="dist-count">${data.count} registrants · ${data.paidCount} paid</div>
+        </div>
+      `;
+    }
+    
+    const totalData = totals['Total'];
+    html += `
+      <div class="payment-total-card" style="border-color:var(--deep); background:#e6f9e6;">
+        <div class="dist-label" style="font-weight:800;">📊 Total</div>
+        <div class="dist-amount" style="font-size:1.3rem; color:var(--deep);">₱${totalData.amount.toLocaleString()}</div>
+        <div class="dist-count">${totalData.count} registrants · ₱${totalData.paidAmount.toLocaleString()} paid</div>
+      </div>
+    `;
+    
+    container.innerHTML = html;
+  }
+
+  function matchesSearch(reg, searchTerm) {
+    if (!searchTerm) return true;
+    const term = searchTerm.toLowerCase().trim();
+    return (
+      (reg.fullName && reg.fullName.toLowerCase().includes(term)) ||
+      (reg.contactNumber && reg.contactNumber.toLowerCase().includes(term)) ||
+      (reg.paymentReferenceNumber && reg.paymentReferenceNumber.toLowerCase().includes(term)) ||
+      (reg.raceCategory && reg.raceCategory.toLowerCase().includes(term))
+    );
+  }
+
+  function showDeleteConfirm(id) {
+    pendingDeleteId = id;
+    DOM.deleteConfirmModal.classList.add('active');
+  }
+
+  function hideDeleteConfirm() {
+    DOM.deleteConfirmModal.classList.remove('active');
+    pendingDeleteId = null;
+  }
+
+  DOM.cancelDeleteBtn.addEventListener('click', hideDeleteConfirm);
+  DOM.deleteConfirmModal.addEventListener('click', function(e) {
+    if (e.target === this) hideDeleteConfirm();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') hideDeleteConfirm();
+  });
+
+  DOM.confirmDeleteBtn.addEventListener('click', async function() {
+    if (pendingDeleteId) {
+      try {
+        const reg = allRegistrations.find(r => r.id === pendingDeleteId);
+        if (reg) {
+          const deletedRef = doc(db, "deleted_summerrun_registrations", pendingDeleteId);
+          await setDoc(deletedRef, {
+            ...reg,
+            deletedAt: new Date().toISOString()
+          });
+          
+          await deleteDoc(doc(db, "summerrun_2027_registrations", pendingDeleteId));
+          
+          showToast('Registration moved to Recently Deleted');
+          hideDeleteConfirm();
+          await fetchRegistrations();
+          await fetchDeletedRegistrations();
+        }
+      } catch (error) {
+        console.error("Delete error:", error);
+        showToast('Failed to move registration', true);
+        hideDeleteConfirm();
+      }
+    }
+  });
+
+  async function fetchDeletedRegistrations() {
+    try {
+      const q = query(collection(db, "deleted_summerrun_registrations"), orderBy("deletedAt", "desc"));
+      const snapshot = await getDocs(q);
+      deletedRegistrations = snapshot.docs.map(docSnap => ({ id: docSnap.id, ...docSnap.data() }));
+      renderDeletedTable();
+    } catch (err) {
+      console.error("Error fetching deleted:", err);
+    }
+  }
+
+  function renderDeletedTable() {
+    const searchTerm = DOM.deletedSearchInput?.value || '';
+    let filtered = deletedRegistrations;
+    
+    if (searchTerm) {
+      filtered = filtered.filter(reg => matchesSearch(reg, searchTerm));
+    }
+    
+    DOM.deletedStats.innerHTML = `<i class="fas fa-trash"></i> Showing ${filtered.length} deleted registration(s) (${deletedRegistrations.length} total)`;
+    
+    if (filtered.length === 0) {
+      DOM.deletedTableBody.innerHTML = '<tr><td colspan="7" class="empty-state"><i class="fas fa-trash" style="font-size:2rem; display:block; margin-bottom:0.5rem; opacity:0.3;"></i> No deleted registrations found</td></tr>';
+      return;
+    }
+    
+    DOM.deletedTableBody.innerHTML = filtered.map(reg => `
+      <tr>
+        <td><strong>${escapeHtml(reg.fullName || '')}</strong></td>
+        <td>${reg.age || '—'}</td>
+        <td>${reg.gender || '—'}</td>
+        <td><span class="distance-badge">${reg.raceCategory || '—'}</span></td>
+        <td>${reg.contactNumber || '—'}</td>
+        <td>${reg.deletedAt ? new Date(reg.deletedAt).toLocaleString() : '—'}</td>
+        <td>
+          <button class="action-btn restore-btn" data-id="${reg.id}"><i class="fas fa-undo"></i> Restore</button>
+          <button class="action-btn permanent-delete-btn" data-id="${reg.id}"><i class="fas fa-trash"></i> Permanently Delete</button>
+        </td>
+      </tr>
+    `).join('');
+
+    document.querySelectorAll('.restore-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-id');
+        await restoreRegistration(id);
+      });
+    });
+
+    document.querySelectorAll('.permanent-delete-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-id');
+        if (confirm('⚠️ This will permanently delete this registration. This action cannot be undone. Are you sure?')) {
+          await permanentlyDeleteRegistration(id);
+        }
+      });
+    });
+  }
+
+  async function restoreRegistration(id) {
+    try {
+      const reg = deletedRegistrations.find(r => r.id === id);
+      if (reg) {
+        const { deletedAt, ...restoredData } = reg;
+        
+        await setDoc(doc(db, "summerrun_2027_registrations", id), restoredData);
+        await deleteDoc(doc(db, "deleted_summerrun_registrations", id));
+        
+        showToast('Registration restored successfully');
+        await fetchRegistrations();
+        await fetchDeletedRegistrations();
+      }
+    } catch (error) {
+      console.error("Restore error:", error);
+      showToast('Failed to restore registration', true);
+    }
+  }
+
+  async function permanentlyDeleteRegistration(id) {
+    try {
+      await deleteDoc(doc(db, "deleted_summerrun_registrations", id));
+      showToast('Registration permanently deleted');
+      await fetchDeletedRegistrations();
+    } catch (error) {
+      console.error("Permanent delete error:", error);
+      showToast('Failed to permanently delete registration', true);
+    }
+  }
+
+  function renderPaymentList() {
+    let participants = allRegistrations;
+    
+    const searchTerm = DOM.paymentSearchInput?.value || '';
+    const statusFilter = DOM.paymentStatusFilter?.value || 'all';
+    
+    if (searchTerm) {
+      participants = participants.filter(p => matchesSearch(p, searchTerm));
+    }
+    if (statusFilter === 'paid') {
+      participants = participants.filter(p => isPaid(p));
+    } else if (statusFilter === 'unpaid') {
+      participants = participants.filter(p => !isPaid(p));
+    }
+    
+    const totalPaid = allRegistrations.filter(p => isPaid(p)).length;
+    const totalUnpaid = allRegistrations.filter(p => !isPaid(p)).length;
+    
+    DOM.paymentSummary.innerHTML = `
+      <div class="payment-stat"><strong>Total:</strong> ${allRegistrations.length}</div>
+      <div class="payment-stat" style="background:#dcfce7; border-color:#86efac;"><strong>✅ Paid:</strong> ${totalPaid}</div>
+      <div class="payment-stat" style="background:#fee2e2; border-color:#fca5a5;"><strong>⏳ Under Review:</strong> ${totalUnpaid}</div>
+    `;
+    
+    renderPaymentTotals('paymentTotalsContainer2', allRegistrations);
+    
+    DOM.paymentStats.innerHTML = `<i class="fas fa-users"></i> Showing ${participants.length} registrant(s)`;
+    
+    if (participants.length === 0) {
+      DOM.paymentListContainer.innerHTML = '<div class="empty-state"><i class="fas fa-check-circle" style="font-size:2rem; display:block; margin-bottom:0.5rem; color:#22c55e;"></i> No registrations found</div>';
+      return;
+    }
+    
+    let html = '<div style="display: flex; flex-direction: column; gap: 0.5rem;">';
+    participants.forEach(p => {
+      const hasReceipt = p.paymentScreenshotBase64 ? true : false;
+      const finalAmount = p.finalAmount || STANDARD_FEES[p.raceCategory] || 0;
+      html += `
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 1rem; background: #f8fff2; border-radius: 20px; border: 1px solid #d4e8c0; flex-wrap: wrap; gap: 0.5rem;">
+          <div>
+            <strong>${escapeHtml(p.fullName || '')}</strong>
+            <span style="font-size:0.8rem; color:#5a7a5a; margin-left:8px;">${p.raceCategory || 'N/A'} · ${p.age || '?'}yo · ₱${finalAmount}</span>
+            <br><span style="font-size:0.7rem; color:#7a9a7a;">Ref: ${escapeHtml(p.paymentReferenceNumber || 'N/A')}</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span>${getPaymentStatusBadge(p)}</span>
+            ${hasReceipt ? `<button class="action-btn receipt-btn" data-id="${p.id}"><i class="fas fa-file-image"></i> Receipt</button>` : '<span style="color:#9ca3af; font-size:0.7rem;">No receipt</span>'}
+            ${!isPaid(p) ? `<button class="action-btn paid-btn mark-paid-btn" data-id="${p.id}"><i class="fas fa-check"></i> Mark Paid</button>` : ''}
+            ${isPaid(p) ? `<button class="action-btn unpaid-btn mark-unpaid-btn" data-id="${p.id}"><i class="fas fa-undo"></i> Mark Under Review</button>` : ''}
+            <button class="action-btn view-btn" data-id="${p.id}"><i class="fas fa-eye"></i> View</button>
+          </div>
+        </div>
+      `;
+    });
+    html += '</div>';
+    
+    DOM.paymentListContainer.innerHTML = html;
+    
+    document.querySelectorAll('.mark-paid-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-id');
+        await updatePaymentStatus(id, true);
+      });
+    });
+    
+    document.querySelectorAll('.mark-unpaid-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-id');
+        await updatePaymentStatus(id, false);
+      });
+    });
+    
+    document.querySelectorAll('#paymentListContainer .receipt-btn').forEach(btn => {
+      btn.addEventListener('click', () => showReceipt(btn.getAttribute('data-id')));
+    });
+    
+    document.querySelectorAll('#paymentListContainer .view-btn').forEach(btn => {
+      btn.addEventListener('click', () => showDetails(btn.getAttribute('data-id')));
+    });
+  }
+
+  async function updatePaymentStatus(id, paid) {
+    try {
+      await updateDoc(doc(db, "summerrun_2027_registrations", id), { 
+        paymentStatus: paid ? 'Paid' : 'Pending Verification',
+        paymentVerifiedAt: paid ? new Date().toISOString() : null
+      });
+      
+      const index = allRegistrations.findIndex(r => r.id === id);
+      if (index !== -1) {
+        allRegistrations[index].paymentStatus = paid ? 'Paid' : 'Pending Verification';
+      }
+      
+      renderPaymentList();
+      renderTable();
+      renderWidgets();
+      showToast(`Payment marked as ${paid ? '✅ PAID' : '⏳ UNDER REVIEW'}`);
+    } catch (error) {
+      console.error("Error updating payment:", error);
+      showToast("Failed to update payment status", true);
+    }
+  }
+
+  function showReceipt(id) {
+    const reg = allRegistrations.find(r => r.id === id);
+    if (!reg) return;
+    
+    let receiptHtml = '';
+    if (reg.paymentScreenshotBase64) {
+      receiptHtml = `<img src="${reg.paymentScreenshotBase64}" alt="Payment Receipt" class="receipt-image" />`;
+    } else {
+      receiptHtml = `<div class="receipt-placeholder"><i class="fas fa-file-image" style="font-size:2rem; display:block; margin-bottom:0.5rem;"></i> No receipt uploaded</div>`;
+    }
+    
+    DOM.modalContent.innerHTML = `
+      <h3 style="margin-bottom: 1rem; color:var(--deep);"><i class="fas fa-file-image" style="color:var(--vibrant);"></i> Payment Receipt</h3>
+      <p><strong>Name:</strong> ${escapeHtml(reg.fullName)}</p>
+      <p><strong>Reference Number:</strong> ${escapeHtml(reg.paymentReferenceNumber || 'Not provided')}</p>
+      <p><strong>Distance:</strong> ${reg.raceCategory || 'N/A'}</p>
+      <p><strong>Final Amount:</strong> ₱${reg.finalAmount || STANDARD_FEES[reg.raceCategory] || 0}</p>
+      <p><strong>Status:</strong> ${isPaid(reg) ? '✅ Paid' : '⏳ Under Review'}</p>
+      ${reg.paymentVerifiedAt ? `<p><strong>Verified:</strong> ${new Date(reg.paymentVerifiedAt).toLocaleString()}</p>` : ''}
+      <hr style="margin: 1rem 0; border-color: #d4e8c0;">
+      ${receiptHtml}
+      <div style="display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap;">
+        ${!isPaid(reg) ? `<button class="action-btn paid-btn" id="markPaidFromReceipt"><i class="fas fa-check"></i> Mark as Paid</button>` : ''}
+        <button class="action-btn" id="closeReceiptModal" style="background:#e2e8f0;"><i class="fas fa-times"></i> Close</button>
+      </div>
+    `;
+    
+    DOM.modalOverlay.classList.add('active');
+    
+    document.getElementById('closeReceiptModal')?.addEventListener('click', () => {
+      DOM.modalOverlay.classList.remove('active');
+    });
+    
+    document.getElementById('markPaidFromReceipt')?.addEventListener('click', async () => {
+      await updatePaymentStatus(id, true);
+      DOM.modalOverlay.classList.remove('active');
+    });
+  }
+
+  function getParticipantsWithMedicalConditions() {
+    return allRegistrations.filter(p => p.healthDeclaration === 'Yes');
+  }
+
+  function renderMedicalConditions() {
+    let participants = getParticipantsWithMedicalConditions();
+    
+    const searchTerm = DOM.medicalSearchInput?.value || '';
+    const distanceFilterVal = DOM.medicalDistanceFilter?.value || 'all';
+    
+    if (searchTerm) {
+      participants = participants.filter(p => matchesSearch(p, searchTerm));
+    }
+    if (distanceFilterVal !== 'all') {
+      participants = participants.filter(p => p.raceCategory === distanceFilterVal);
+    }
+    
+    DOM.medicalStats.innerHTML = `<i class="fas fa-users"></i> Showing ${participants.length} participant(s) with medical conditions`;
+    
+    if (participants.length === 0) {
+      DOM.medicalListContainer.innerHTML = '<div class="empty-state"><i class="fas fa-heart" style="font-size:2rem; display:block; margin-bottom:0.5rem; color:#22c55e;"></i> No participants with medical conditions found</div>';
+      return;
+    }
+    
+    let html = '<div style="display: flex; flex-direction: column; gap: 1rem;">';
+    participants.forEach(p => {
+      html += `
+        <div class="medical-card">
+          <h4>${escapeHtml(p.fullName)}</h4>
+          <p><strong>Age:</strong> ${p.age} | <strong>Gender:</strong> ${p.gender} | <strong>Distance:</strong> ${p.raceCategory || 'N/A'}</p>
+          <p><strong><i class="fas fa-heartbeat" style="color:#ef4444;"></i> Medical Condition:</strong> <span class="medical-condition-text">${escapeHtml(p.medicalConditionDetails || 'Not specified')}</span></p>
+          <p><strong><i class="fas fa-phone"></i> Contact:</strong> ${p.contactNumber || 'N/A'}</p>
+          <button class="action-btn view-btn" data-id="${p.id}" style="margin-top: 0.5rem;"><i class="fas fa-eye"></i> View Full Details</button>
+        </div>
+      `;
+    });
+    html += '</div>';
+    
+    DOM.medicalListContainer.innerHTML = html;
+    
+    document.querySelectorAll('#medicalListContainer .view-btn').forEach(btn => {
+      btn.addEventListener('click', () => showDetails(btn.getAttribute('data-id')));
+    });
+  }
+
+  function getFilteredRegistrations() {
+    const searchTerm = DOM.searchInput.value || '';
+    const ageVal = DOM.ageFilter.value;
+    const distanceVal = DOM.distanceFilter.value;
+    const paymentVal = DOM.paymentFilter.value;
+
+    return allRegistrations.filter(reg => {
+      if (!matchesSearch(reg, searchTerm)) return false;
+      if (!applyAgeFilter(reg.age, ageVal)) return false;
+      if (distanceVal && reg.raceCategory !== distanceVal) return false;
+      if (paymentVal === 'paid' && !isPaid(reg)) return false;
+      if (paymentVal === 'unpaid' && isPaid(reg)) return false;
+      return true;
+    });
+  }
+
+  function applyAgeFilter(age, filterValue) {
+    if (filterValue === 'all') return true;
+    if (filterValue === 'below30') return age >= 16 && age <= 29;
+    if (filterValue === 'above30') return age >= 30 && age <= 39;
+    if (filterValue === 'above40') return age >= 40 && age <= 60;
+    return true;
+  }
+
+  function updateFilterStats(filteredCount) {
+    const totalCount = allRegistrations.length;
+    DOM.filterStatsDiv.innerHTML = filteredCount === totalCount 
+      ? `<i class="fas fa-users"></i> Showing all ${totalCount} registrations`
+      : `<i class="fas fa-filter"></i> Showing ${filteredCount} of ${totalCount} registrations (filtered)`;
+  }
+
+  async function fetchRegistrations() {
+    try {
+      const q = query(collection(db, "summerrun_2027_registrations"), orderBy("registeredAt", "desc"));
+      const snapshot = await getDocs(q);
+      allRegistrations = snapshot.docs.map(docSnap => ({ id: docSnap.id, ...docSnap.data() }));
+      renderWidgets();
+      renderTable();
+      renderMedicalConditions();
+      renderPaymentList();
+      renderCharts();
+    } catch (err) {
+      console.error(err);
+      showToast("Error loading data", true);
+    }
+  }
+
+  function renderWidgets() {
+    const total = allRegistrations.length;
+    const paid = allRegistrations.filter(r => isPaid(r)).length;
+    const unpaid = total - paid;
+    
+    let totalAmount = 0;
+    allRegistrations.forEach(reg => {
+      const fee = reg.finalAmount || STANDARD_FEES[reg.raceCategory] || 0;
+      totalAmount += fee;
+    });
+    
+    DOM.totalAmountDisplay.innerHTML = `<span class="currency">₱</span> ${totalAmount.toLocaleString()}`;
+    
+    DOM.widgetsContainer.innerHTML = `
+      <div class="widget-card"><h4><i class="fas fa-users"></i> Total Registrants</h4><div class="widget-number">${total}</div></div>
+      <div class="widget-card"><h4><i class="fas fa-check-circle" style="color:#22c55e;"></i> Paid</h4><div class="widget-number">${paid}</div></div>
+      <div class="widget-card"><h4><i class="fas fa-clock" style="color:#f59e0b;"></i> Under Review</h4><div class="widget-number">${unpaid}</div></div>
+      <div class="widget-card"><h4><i class="fas fa-money-bill-wave" style="color:#f97316;"></i> Total Expected Fees</h4><div class="widget-amount"><span class="currency">₱</span> ${totalAmount.toLocaleString()}</div></div>
+    `;
+    
+    renderPaymentTotals('paymentTotalsContainer', allRegistrations);
+  }
+
+  function renderTable() {
+    const filtered = getFilteredRegistrations();
+    updateFilterStats(filtered.length);
+
+    if (filtered.length === 0) {
+      DOM.tableBody.innerHTML = '<tr><td colspan="9" class="empty-state"><i class="fas fa-search" style="font-size:2rem; display:block; margin-bottom:0.5rem; opacity:0.3;"></i> No registrations match your filters</td></tr>';
+      return;
+    }
+    
+    DOM.tableBody.innerHTML = filtered.map(reg => `
+      <tr>
+        <td><strong>${escapeHtml(reg.fullName || '')}</strong></td>
+        <td>${reg.age || '—'}</td>
+        <td>${reg.gender || '—'}</td>
+        <td><span class="distance-badge">${reg.raceCategory || '—'}</span></td>
+        <td>${reg.finisherShirtSize || '—'}</td>
+        <td>${reg.contactNumber || '—'}</td>
+        <td>${getPaymentStatusBadge(reg)}</td>
+        <td>${getReceiptButton(reg)}</td>
+        <td>
+          <button class="action-btn view-btn" data-id="${reg.id}"><i class="fas fa-eye"></i> View</button>
+          <button class="action-btn delete-btn" data-id="${reg.id}"><i class="fas fa-trash"></i> Delete</button>
+        </td>
+      </tr>
+    `).join('');
+
+    document.querySelectorAll('.view-btn').forEach(btn => {
+      btn.addEventListener('click', () => showDetails(btn.getAttribute('data-id')));
+    });
+    
+    document.querySelectorAll('.receipt-btn').forEach(btn => {
+      btn.addEventListener('click', () => showReceipt(btn.getAttribute('data-id')));
+    });
+    
+    document.querySelectorAll('.delete-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-id');
+        showDeleteConfirm(id);
+      });
+    });
+  }
+
+  function showDetails(id) {
+    const reg = allRegistrations.find(r => r.id === id);
+    if (!reg) return;
+    
+    let receiptHtml = '';
+    if (reg.paymentScreenshotBase64) {
+      receiptHtml = `<div style="margin: 0.5rem 0;"><strong><i class="fas fa-file-image"></i> Payment Receipt:</strong><br><img src="${reg.paymentScreenshotBase64}" alt="Receipt" style="max-width:100%; max-height:200px; border-radius:12px; border:2px solid #d4e8c0; margin-top:0.5rem;"></div>`;
+    }
+    
+    DOM.modalContent.innerHTML = `
+      <h3 style="margin-bottom: 1rem; color:var(--deep);"><i class="fas fa-user-circle" style="color:var(--vibrant);"></i> Participant Details</h3>
+      <p><strong>Full Name:</strong> ${escapeHtml(reg.fullName)}</p>
+      <p><strong>Age:</strong> ${reg.age}</p>
+      <p><strong>Gender:</strong> ${reg.gender}</p>
+      <p><strong>Address:</strong> ${reg.address || '—'}</p>
+      <p><strong><i class="fas fa-phone"></i> Contact:</strong> ${reg.contactNumber}</p>
+      <p><strong><i class="fas fa-tshirt"></i> Singlet Size:</strong> ${reg.singletSize || 'N/A'}</p>
+      <p><strong><i class="fas fa-tshirt"></i> Finisher Shirt Size:</strong> ${reg.finisherShirtSize || 'N/A'}</p>
+      <p><strong><i class="fas fa-route"></i> Race Category:</strong> ${reg.raceCategory || 'N/A'}</p>
+      <p><strong><i class="fas fa-receipt"></i> Payment Reference:</strong> ${reg.paymentReferenceNumber || 'Not provided'}</p>
+      <p><strong><i class="fas fa-credit-card"></i> Payment Status:</strong> ${isPaid(reg) ? '✅ Paid' : '⏳ Under Review'}</p>
+      <p><strong><i class="fas fa-money-bill-wave"></i> Standard Fee:</strong> ₱${reg.standardRegistrationFee || 0}</p>
+      <p><strong><i class="fas fa-tag"></i> Discount:</strong> ₱${reg.discountAmount || 0} (${reg.discountReason || 'None'})</p>
+      <p><strong><i class="fas fa-coins"></i> Final Amount:</strong> ₱${reg.finalAmount || 0}</p>
+      <p><strong><i class="fas fa-check-circle"></i> 2025 Christmas Night Run:</strong> ${reg.participatedIn2025ChristmasNightRun ? 'Yes' : 'No'}</p>
+      <p><strong><i class="fas fa-graduation-cap"></i> SSU/SSPC/SSAT/STS Alumni:</strong> ${reg.isSSUAlumni ? 'Yes' : 'No'}</p>
+      ${receiptHtml}
+      <p><strong><i class="fas fa-heartbeat"></i> Medical Condition:</strong> <span style="color: #b91c1c; font-weight: 600;">${reg.medicalConditionDetails || 'None'}</span></p>
+      <p><strong><i class="fas fa-file-signature"></i> Consent Accepted:</strong> ${reg.consentAccepted ? 'Yes' : 'No'}</p>
+      <div style="display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap;">
+        ${!isPaid(reg) ? `<button class="action-btn paid-btn" id="markPaidFromDetail"><i class="fas fa-check"></i> Mark as Paid</button>` : ''}
+        <button class="action-btn" id="closeDetailModal" style="background:#e2e8f0;"><i class="fas fa-times"></i> Close</button>
+      </div>
+    `;
+    DOM.modalOverlay.classList.add('active');
+    
+    document.getElementById('closeDetailModal')?.addEventListener('click', () => {
+      DOM.modalOverlay.classList.remove('active');
+    });
+    
+    document.getElementById('markPaidFromDetail')?.addEventListener('click', async () => {
+      await updatePaymentStatus(id, true);
+      DOM.modalOverlay.classList.remove('active');
+    });
+  }
+
+  function renderCharts() {
+    if (!allRegistrations.length) return;
+    const genderMap = { Male: 0, Female: 0, 'Non-binary': 0, 'Prefer not to say': 0 };
+    const distanceCount = {};
+    const shirtMap = { XS: 0, S: 0, M: 0, L: 0, XL: 0, XXL: 0, XXXL: 0 };
+    allRegistrations.forEach(r => {
+      if (r.gender && genderMap.hasOwnProperty(r.gender)) genderMap[r.gender]++;
+      if (r.raceCategory) distanceCount[r.raceCategory] = (distanceCount[r.raceCategory] || 0) + 1;
+      if (r.finisherShirtSize && shirtMap.hasOwnProperty(r.finisherShirtSize)) shirtMap[r.finisherShirtSize]++;
+    });
+    if (charts.gender) charts.gender.destroy();
+    if (charts.distance) charts.distance.destroy();
+    if (charts.shirt) charts.shirt.destroy();
+    charts.gender = new Chart(document.getElementById('genderChart'), { 
+      type: 'doughnut', 
+      data: { 
+        labels: Object.keys(genderMap), 
+        datasets: [{ 
+          data: Object.values(genderMap), 
+          backgroundColor: ['#3b82f6', '#ec4899', '#8b5cf6', '#9ca3af'],
+          borderWidth: 0
+        }] 
+      },
+      options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+    });
+    charts.distance = new Chart(document.getElementById('distanceChart'), { 
+      type: 'bar', 
+      data: { 
+        labels: Object.keys(distanceCount), 
+        datasets: [{ 
+          label: 'Participants', 
+          data: Object.values(distanceCount), 
+          backgroundColor: ['#22c55e', '#3b82f6', '#f59e0b', '#ef4444'],
+          borderRadius: 8
+        }] 
+      },
+      options: { responsive: true, plugins: { legend: { display: false } } }
+    });
+    charts.shirt = new Chart(document.getElementById('shirtChart'), { 
+      type: 'pie', 
+      data: { 
+        labels: Object.keys(shirtMap), 
+        datasets: [{ 
+          data: Object.values(shirtMap), 
+          backgroundColor: ['#0e7490', '#0891b2', '#06b6d4', '#22d3ee', '#67e8f9', '#a5f3fc', '#cffafe'],
+          borderWidth: 0
+        }] 
+      },
+      options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+    });
+  }
+
+  function escapeHtml(str) { if(!str) return ''; return str.replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'})[m]); }
+
+  function clearFilters() {
+    DOM.searchInput.value = '';
+    DOM.ageFilter.value = 'all';
+    DOM.distanceFilter.value = '';
+    DOM.paymentFilter.value = 'all';
+    renderTable();
+  }
+  
+  function clearMedicalFilters() {
+    if (DOM.medicalSearchInput) DOM.medicalSearchInput.value = '';
+    if (DOM.medicalDistanceFilter) DOM.medicalDistanceFilter.value = 'all';
+    renderMedicalConditions();
+  }
+
+  function clearPaymentFilters() {
+    if (DOM.paymentSearchInput) DOM.paymentSearchInput.value = '';
+    if (DOM.paymentStatusFilter) DOM.paymentStatusFilter.value = 'all';
+    renderPaymentList();
+  }
+
+  function clearDeletedFilters() {
+    if (DOM.deletedSearchInput) DOM.deletedSearchInput.value = '';
+    renderDeletedTable();
+  }
+
+  DOM.exportBtn?.addEventListener('click', () => {
+    const filtered = getFilteredRegistrations();
+    if (!filtered.length) { showToast('No data to export', true); return; }
+    let csvRows = [["Full Name","Age","Gender","Race Category","Finisher Shirt Size","Singlet Size","Contact","Address","Medical Condition","Payment Status","Final Amount","Reference Number"]];
+    filtered.forEach(r => {
+      csvRows.push([r.fullName, r.age, r.gender, r.raceCategory || 'N/A', r.finisherShirtSize, r.singletSize || 'N/A', r.contactNumber, r.address || '', r.medicalConditionDetails || 'None', isPaid(r) ? 'Paid' : 'Under Review', r.finalAmount || 0, r.paymentReferenceNumber || '']);
+    });
+    const csvContent = csvRows.map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(",")).join("\n");
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    link.href = url;
+    link.setAttribute('download', 'summerrun_2027_registrations.csv');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    showToast('CSV exported successfully');
+  });
+  
+  DOM.exportMedicalCsvBtn?.addEventListener('click', () => {
+    const medicalParticipants = getParticipantsWithMedicalConditions();
+    if (!medicalParticipants.length) { showToast('No medical data to export', true); return; }
+    let csvRows = [["Full Name","Age","Gender","Medical Condition","Race Category","Contact Number"]];
+    medicalParticipants.forEach(r => {
+      csvRows.push([r.fullName, r.age, r.gender, r.medicalConditionDetails || '', r.raceCategory || 'N/A', r.contactNumber]);
+    });
+    const csvContent = csvRows.map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(",")).join("\n");
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    link.href = url;
+    link.setAttribute('download', 'summerrun_2027_medical_conditions.csv');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    showToast('Medical list exported successfully');
+  });
+
+  DOM.searchInput?.addEventListener('input', () => renderTable());
+  DOM.ageFilter?.addEventListener('change', () => renderTable());
+  DOM.distanceFilter?.addEventListener('change', () => renderTable());
+  DOM.paymentFilter?.addEventListener('change', () => renderTable());
+  DOM.clearFiltersBtn?.addEventListener('click', clearFilters);
+  DOM.clearMedicalFiltersBtn?.addEventListener('click', clearMedicalFilters);
+  DOM.clearPaymentFiltersBtn?.addEventListener('click', clearPaymentFilters);
+  DOM.clearDeletedFiltersBtn?.addEventListener('click', clearDeletedFilters);
+  DOM.medicalSearchInput?.addEventListener('input', () => renderMedicalConditions());
+  DOM.medicalDistanceFilter?.addEventListener('change', () => renderMedicalConditions());
+  DOM.paymentSearchInput?.addEventListener('input', () => renderPaymentList());
+  DOM.paymentStatusFilter?.addEventListener('change', () => renderPaymentList());
+  DOM.deletedSearchInput?.addEventListener('input', () => renderDeletedTable());
+
+  const navLinks = document.querySelectorAll('.sidebar nav a');
+  navLinks.forEach(link => {
+    if (link.id !== 'logoutBtn') {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const section = link.getAttribute('data-section');
+        DOM.dashboardSection.style.display = section === 'dashboard' ? 'block' : 'none';
+        DOM.paymentsSection.style.display = section === 'payments' ? 'block' : 'none';
+        DOM.medicalConditionsSection.style.display = section === 'medicalConditions' ? 'block' : 'none';
+        DOM.statisticsSection.style.display = section === 'statistics' ? 'block' : 'none';
+        DOM.deletedSection.style.display = section === 'deleted' ? 'block' : 'none';
+        if (section === 'statistics') renderCharts();
+        if (section === 'medicalConditions') renderMedicalConditions();
+        if (section === 'payments') renderPaymentList();
+        if (section === 'deleted') renderDeletedTable();
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        if (window.innerWidth <= 860) {
+          document.getElementById('sidebar').classList.remove('open');
+        }
+      });
+    }
+  });
+
+  document.getElementById('logoutBtn')?.addEventListener('click', async () => {
+    await signOut(auth);
+    window.location.href = 'login.html';
+  });
+
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const closeSidebarBtn = document.getElementById('closeSidebarBtn');
+  const sidebar = document.getElementById('sidebar');
+
+  hamburgerBtn?.addEventListener('click', () => {
+    sidebar.classList.add('open');
+  });
+
+  closeSidebarBtn?.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (window.innerWidth <= 860) {
+      if (!sidebar.contains(e.target) && !hamburgerBtn.contains(e.target)) {
+        sidebar.classList.remove('open');
+      }
+    }
+  });
+
+  function updateDateTime() {
+    document.getElementById('datetime').innerText = new Date().toLocaleString();
+  }
+  setInterval(updateDateTime, 1000);
+  updateDateTime();
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      window.location.href = 'login.html';
+      return;
+    }
+    await fetchRegistrations();
+    await fetchDeletedRegistrations();
+  });
+
+  DOM.modalOverlay?.addEventListener('click', (e) => {
+    if (e.target === DOM.modalOverlay) DOM.modalOverlay.classList.remove('active');
+  });
+</script>
+</body>
+</html>

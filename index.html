@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SUMMER KAPALIGI RUN 2027 · Registration</title>
+  <link rel="icon" href="https://wxyzofficial.sirv.com/SummerRun2027/summerrun.png">
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --lime: #A8F000;
+      --neon: #7FE600;
+      --vibrant: #32C92F;
+      --deep: #079B37;
+      --gold: #FFD900;
+      --cream: #FFFDE8;
+      --white: #FFFFFF;
+      --shadow-sm: 0 4px 12px rgba(0, 120, 40, 0.10);
+      --shadow-md: 0 15px 35px -8px rgba(0, 100, 30, 0.18);
+      --shadow-lg: 0 30px 50px -15px rgba(0, 80, 20, 0.25);
+      --glass: rgba(255, 253, 232, 0.82);
+      --border-glow: 0 0 0 4px rgba(168, 240, 0, 0.25);
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--cream);
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ---------- SUNBURST & DECORATIVE ELEMENTS ---------- */
+    .bg-sunburst {
+      position: fixed;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120vmax;
+      height: 120vmax;
+      background: radial-gradient(circle at 50% 30%,
+        rgba(255, 217, 0, 0.20) 0%,
+        rgba(255, 253, 232, 0.0) 55%,
+        transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-sunburst::after {
+      content: '';
+      position: absolute;
+      top: 30%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80vmax;
+      height: 80vmax;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(168, 240, 0, 0.06) 0deg 12deg,
+        transparent 12deg 24deg
+      );
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.45;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .blob-1 {
+      width: 500px; height: 500px;
+      background: var(--lime);
+      bottom: -150px; left: -150px;
+    }
+    .blob-2 {
+      width: 450px; height: 450px;
+      background: var(--vibrant);
+      top: -120px; right: -120px;
+      opacity: 0.30;
+    }
+    .blob-3 {
+      width: 350px; height: 350px;
+      background: var(--gold);
+      bottom: 20%; right: 5%;
+      opacity: 0.25;
+    }
+
+    .container { max-width: 1300px; margin: 0 auto; position: relative; z-index: 2; }
+
+    /* ---------- TOP NAV ---------- */
+    .top-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border-radius: 60px;
+      padding: 0.7rem 2rem;
+      margin-bottom: 2.5rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(168, 240, 0, 0.5);
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .logo-area {
+      display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; justify-content: center;
+    }
+    .logo-area img { height: 48px; width: auto; object-fit: contain; transition: transform 0.2s; }
+    .logo-area img:hover { transform: scale(1.04); }
+    .logo-area h1 {
+      font-size: 1.6rem; font-weight: 900;
+      background: linear-gradient(135deg, var(--deep), var(--vibrant));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .nav-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .nav-btn {
+      background: linear-gradient(95deg, var(--deep), var(--vibrant));
+      border: none; padding: 0.7rem 1.8rem; border-radius: 40px;
+      font-weight: 700; font-size: 0.9rem; color: white; cursor: pointer;
+      transition: all 0.25s ease; box-shadow: 0 6px 18px rgba(7, 155, 55, 0.25);
+      display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none;
+    }
+    .nav-btn:hover {
+      background: linear-gradient(95deg, #068A2F, #2BB82A);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(7, 155, 55, 0.35);
+    }
+    .nav-btn-outline {
+      background: transparent;
+      border: 2.5px solid var(--vibrant);
+      color: var(--deep);
+      box-shadow: none;
+    }
+    .nav-btn-outline:hover {
+      background: var(--vibrant);
+      color: white;
+      border-color: var(--vibrant);
+    }
+
+    /* ---------- GLASS CARD ---------- */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      border-radius: 48px;
+      padding: 2.8rem;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(168, 240, 0, 0.45);
+      transition: transform 0.2s;
+    }
+    .glass-card:hover { transform: translateY(-2px); }
+
+    /* ---------- EVENT HERO ---------- */
+    .event-title { text-align: center; margin-bottom: 1.2rem; }
+    .event-title .logo-partners {
+      display: flex; justify-content: center; align-items: center; gap: 1.5rem;
+      margin-bottom: 0.8rem; flex-wrap: wrap;
+    }
+    .event-title .logo-partners img { height: 80px; width: auto; object-fit: contain; }
+    .event-title h1 {
+      font-size: 2.8rem; font-weight: 900;
+      background: linear-gradient(135deg, var(--deep) 20%, var(--vibrant) 80%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      line-height: 1.2;
+    }
+    .event-title h1 span {
+      background: linear-gradient(135deg, var(--gold), #E6B800);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .event-title .theme {
+      font-size: 1.1rem; color: var(--deep); font-weight: 600;
+      letter-spacing: 1px; margin-top: 0.2rem;
+    }
+    .event-title .tagline {
+      font-size: 0.95rem; color: #4a7a4a; font-style: italic; margin-top: 0.2rem;
+    }
+    .event-title .date-venue {
+      margin-top: 0.6rem; font-weight: 600; color: #2a6a2a;
+      display: flex; justify-content: center; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+    .event-title .date-venue i { color: var(--vibrant); margin-right: 4px; }
+
+    /* ---------- SECTION TITLES ---------- */
+    .section-title {
+      font-weight: 800; font-size: 1.5rem; margin: 2.2rem 0 1.2rem 0;
+      border-left: 6px solid var(--vibrant);
+      padding-left: 1rem;
+      color: var(--deep);
+      display: flex; align-items: center; gap: 12px;
+    }
+    .section-title i { color: var(--vibrant); font-size: 1.6rem; }
+    .section-title:first-of-type { margin-top: 0; }
+
+    .subhead {
+      color: #3a6a3a; margin-bottom: 2rem; font-weight: 500;
+      border-left: 5px solid var(--lime); padding-left: 1rem;
+      background: rgba(168, 240, 0, 0.08); border-radius: 0 20px 20px 0;
+      padding: 0.8rem 1rem;
+    }
+
+    /* ---------- FORM GRID ---------- */
+    .form-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+    .input-group { display: flex; flex-direction: column; gap: 0.6rem; }
+    .input-group label { font-weight: 600; color: #2a5a2a; font-size: 0.9rem; }
+    .input-group .hint { font-size: 0.7rem; color: #6a8a6a; margin-top: -0.2rem; }
+    .input-group .hint i { color: var(--gold); margin-right: 3px; }
+
+    input, select, textarea {
+      padding: 0.9rem 1.2rem;
+      border-radius: 32px;
+      border: 2px solid #d4e8c0;
+      background: white;
+      font-size: 0.95rem;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.2s;
+      outline: none;
+      color: #1a3a1a;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--vibrant);
+      box-shadow: var(--border-glow);
+    }
+    input:disabled, select:disabled { background: #f3f4f6; cursor: not-allowed; opacity: 0.7; }
+    input::placeholder { color: #9aaa8a; }
+
+    /* ---------- RADIO / CHECKBOX GROUPS ---------- */
+    .radio-group, .checkbox-group {
+      display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 0.5rem;
+    }
+    .radio-group label, .checkbox-group label {
+      font-weight: 500; display: flex; align-items: center; gap: 0.6rem;
+      cursor: pointer; padding: 0.25rem 0; color: #2a5a2a;
+    }
+    .radio-group label i { color: var(--vibrant); width: 1.2rem; }
+
+    /* ---------- DISTANCE / RACE CARDS ---------- */
+    .distance-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+      margin-top: 0.75rem;
+    }
+    .distance-card {
+      background: white;
+      border: 3px solid #d4e8c0;
+      border-radius: 32px;
+      padding: 1.2rem 0.8rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-weight: 500;
+      color: #2a5a2a;
+      position: relative;
+      overflow: hidden;
+    }
+    .distance-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; width: 100%; height: 5px;
+      background: linear-gradient(90deg, var(--lime), var(--vibrant), var(--gold));
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .distance-card i { color: var(--vibrant); font-size: 1.8rem; transition: color 0.25s; }
+    .distance-card .dist-label { font-weight: 800; font-size: 1.4rem; }
+    .distance-card .dist-fee {
+      font-size: 0.9rem; font-weight: 700; color: var(--deep);
+      background: rgba(168, 240, 0, 0.15); padding: 0.15rem 1rem; border-radius: 40px;
+    }
+    .distance-card .dist-route {
+      font-size: 0.7rem; color: #6a8a6a; line-height: 1.3;
+      display: flex; align-items: flex-start; gap: 4px; text-align: left;
+    }
+    .distance-card .dist-route i { font-size: 0.7rem; margin-top: 2px; color: var(--gold); }
+    .distance-card:hover {
+      border-color: var(--vibrant);
+      background: #f8ffe8;
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-sm);
+    }
+    .distance-card:hover::before { opacity: 1; }
+    .distance-card.selected {
+      background: linear-gradient(135deg, var(--deep), var(--vibrant));
+      border-color: var(--deep);
+      color: white;
+      box-shadow: 0 12px 28px rgba(50, 201, 47, 0.35);
+      transform: translateY(-4px);
+    }
+    .distance-card.selected::before { opacity: 1; }
+    .distance-card.selected i { color: var(--gold); }
+    .distance-card.selected .dist-fee { color: var(--deep); background: var(--gold); }
+    .distance-card.selected .dist-route { color: #e0f0d0; }
+    .distance-card.selected .dist-route i { color: var(--gold); }
+    .distance-card input { display: none; }
+
+    .selection-info {
+      font-size: 0.8rem; color: var(--deep);
+      margin-top: 0.8rem;
+      padding: 0.4rem 1.2rem;
+      background: rgba(168, 240, 0, 0.18);
+      border-radius: 30px; display: inline-block;
+      font-weight: 600;
+    }
+    .selection-info i { color: var(--vibrant); margin-right: 6px; }
+
+    /* ---------- INFO CARD ---------- */
+    .info-card {
+      background: linear-gradient(105deg, #f0fce0 0%, #e0f8c0 100%);
+      border-radius: 28px;
+      padding: 1.2rem 1.8rem;
+      margin: 1rem 0 1.2rem 0;
+      border-left: 8px solid var(--vibrant);
+      font-weight: 500;
+      color: #1a5a1a;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 12px rgba(0, 100, 0, 0.05);
+    }
+    .info-card i { margin-right: 10px; color: var(--deep); }
+
+    /* ---------- PAYMENT / RECEIPT ---------- */
+    .payment-methods {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem; margin: 0.5rem 0 1rem 0;
+    }
+    .payment-card {
+      background: white; border: 2.5px solid #d4e8c0;
+      border-radius: 24px; padding: 1rem; text-align: center;
+      transition: all 0.2s; box-shadow: var(--shadow-sm);
+    }
+    .payment-card i { font-size: 2rem; color: var(--vibrant); margin-bottom: 0.4rem; }
+    .payment-card .label { font-weight: 700; color: #1a5a1a; }
+    .payment-card .detail { font-size: 0.8rem; color: #3a6a3a; margin-top: 0.2rem; }
+
+    .receipt-upload {
+      border: 3px dashed #b8d8a0;
+      border-radius: 28px;
+      padding: 1.5rem;
+      text-align: center;
+      background: #fafff2;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .receipt-upload:hover { border-color: var(--vibrant); background: #f0ffe0; }
+    .receipt-upload.has-file { border-color: #22c55e; background: #f0fdf4; }
+    .receipt-upload i { font-size: 2.8rem; color: var(--vibrant); margin-bottom: 0.5rem; }
+    .receipt-upload .file-name { font-weight: 600; color: #1a5a1a; word-break: break-all; }
+    .receipt-upload .file-size { font-size: 0.8rem; color: #5a7a5a; }
+    .receipt-upload input[type="file"] { display: none; }
+
+    /* ---------- SUBMIT BUTTON ---------- */
+    .submit-btn {
+      background: linear-gradient(135deg, var(--deep), var(--vibrant));
+      border: none;
+      padding: 1.2rem 2rem;
+      width: 100%;
+      border-radius: 60px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: white;
+      cursor: pointer;
+      transition: all 0.25s;
+      margin-top: 2rem;
+      box-shadow: 0 12px 28px rgba(7, 155, 55, 0.30);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .submit-btn:hover:not(:disabled) {
+      background: linear-gradient(135deg, #068A2F, #2BB82A);
+      transform: scale(1.01);
+      box-shadow: 0 20px 36px rgba(7, 155, 55, 0.45);
+    }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; background: #9ca3af; }
+
+    /* ---------- DEADLINE BANNER ---------- */
+    .deadline-banner {
+      background: linear-gradient(90deg, var(--deep), var(--vibrant));
+      color: white; text-align: center;
+      padding: 0.9rem; border-radius: 40px;
+      font-weight: 700; margin-bottom: 1.5rem;
+      border: 1px solid var(--gold);
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+    .deadline-banner i { color: var(--gold); font-size: 1.1rem; }
+    .deadline-banner strong { color: var(--gold); }
+
+    /* ---------- TOASTS ---------- */
+    .toast-container {
+      position: fixed; bottom: 28px; right: 28px; z-index: 1200;
+      display: flex; flex-direction: column; gap: 12px;
+      max-width: 420px;
+    }
+    .toast-notification {
+      background: #1a4a1a; color: white;
+      padding: 1rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 500;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.20);
+      backdrop-filter: blur(8px);
+      animation: slideToast 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      transition: opacity 0.3s;
+      font-size: 0.9rem;
+      display: flex; align-items: center; gap: 12px;
+      border-left: 6px solid var(--vibrant);
+    }
+    .toast-notification.success { background: #0a4a1a; border-left-color: var(--lime); }
+    .toast-notification.error { background: #6a1a1a; border-left-color: #ef4444; }
+    @keyframes slideToast {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    /* ---------- MODALS ---------- */
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 20, 0, 0.75);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 3000; visibility: hidden; opacity: 0; transition: 0.25s ease;
+    }
+    .modal-overlay.active { visibility: visible; opacity: 1; }
+
+    .modal-content {
+      background: white;
+      max-width: 90%; max-height: 90vh;
+      border-radius: 32px;
+      padding: 1.8rem;
+      box-shadow: 0 50px 80px rgba(0, 0, 0, 0.4);
+      animation: modalPop 0.25s ease;
+      position: relative;
+      display: flex; flex-direction: column; align-items: center;
+      border-top: 8px solid var(--vibrant);
+      overflow-y: auto;
+    }
+    .modal-content img {
+      max-width: 100%; max-height: 80vh; object-fit: contain;
+      border-radius: 16px;
+    }
+    .modal-close {
+      position: absolute; top: 10px; right: 16px;
+      background: none; border: none; font-size: 2rem;
+      font-weight: 700; color: #4a6a4a; cursor: pointer;
+      transition: 0.2s; line-height: 1; padding: 0 8px;
+      z-index: 10;
+    }
+    .modal-close:hover { color: var(--deep); transform: scale(1.1); }
+    @keyframes modalPop {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* ---------- SIZE OPTIONS ---------- */
+    .size-options {
+      display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 0.5rem;
+    }
+    .size-options label {
+      font-weight: 600; display: flex; align-items: center; gap: 0.5rem;
+      cursor: pointer; color: #2a5a2a;
+      background: #f8fff2;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      border: 2px solid #d4e8c0;
+      transition: all 0.2s;
+    }
+    .size-options label:hover { border-color: var(--vibrant); background: #f0ffe0; }
+    .size-options input[type="radio"] { accent-color: var(--vibrant); width: 16px; height: 16px; }
+
+    .size-chart-img {
+      width: 100%; max-width: 380px; border-radius: 16px;
+      border: 2px solid #d4e8c0; margin-top: 0.5rem;
+      cursor: pointer; transition: transform 0.2s;
+    }
+    .size-chart-img:hover { transform: scale(1.02); }
+
+    /* ---------- SUCCESS MODAL BUTTONS ---------- */
+    .modal-buttons {
+      display: flex; gap: 1rem; justify-content: center;
+      margin-top: 1.5rem; flex-wrap: wrap; width: 100%;
+    }
+    .modal-btn {
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: none;
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .modal-btn-primary {
+      background: linear-gradient(135deg, var(--deep), var(--vibrant));
+      color: white;
+      box-shadow: 0 4px 15px rgba(50, 201, 47, 0.35);
+    }
+    .modal-btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 25px rgba(50, 201, 47, 0.5);
+    }
+    .modal-btn-secondary {
+      background: transparent;
+      color: var(--deep);
+      border: 2.5px solid var(--vibrant);
+      box-shadow: 0 4px 15px rgba(50, 201, 47, 0.1);
+    }
+    .modal-btn-secondary:hover {
+      background: rgba(50, 201, 47, 0.08);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(50, 201, 47, 0.2);
+    }
+
+    /* ---------- FEE SUMMARY (PAYMENT MODAL) ---------- */
+    .fee-summary {
+      background: #f8fff2;
+      border-radius: 24px;
+      padding: 1.2rem;
+      margin: 1rem 0;
+      border: 2px solid #d4e8c0;
+      width: 100%;
+    }
+    .fee-summary .row {
+      display: flex; justify-content: space-between;
+      padding: 0.4rem 0;
+      border-bottom: 1px dashed #d4e8c0;
+      font-size: 0.95rem;
+    }
+    .fee-summary .row:last-child { border-bottom: none; }
+    .fee-summary .row.total {
+      font-weight: 800; font-size: 1.3rem;
+      color: var(--deep); margin-top: 0.4rem;
+      padding-top: 0.6rem;
+      border-top: 3px solid var(--vibrant);
+    }
+    .fee-summary .row.total .amount {
+      color: var(--vibrant);
+      background: rgba(168, 240, 0, 0.2);
+      padding: 0.1rem 0.8rem; border-radius: 30px;
+    }
+    .fee-summary .discount-msg {
+      background: var(--gold);
+      color: #1a3a1a;
+      padding: 0.6rem 1rem;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-align: center;
+      margin: 0.5rem 0;
+      display: flex; align-items: center; gap: 8px;
+      justify-content: center;
+    }
+    .fee-summary .standard-msg {
+      background: #e0f0d0;
+      color: #1a5a1a;
+      padding: 0.6rem 1rem;
+      border-radius: 16px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-align: center;
+      margin: 0.5rem 0;
+      display: flex; align-items: center; gap: 8px;
+      justify-content: center;
+    }
+
+    /* ---------- REGISTRATION CLOSED ---------- */
+    .registration-closed {
+      text-align: center; padding: 2rem; background: #fee2e2;
+      border-radius: 32px; color: #7a1a1a; font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .registration-closed i { font-size: 2.5rem; display: block; margin-bottom: 0.5rem; }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 760px) {
+      body { padding: 1rem 0.6rem; }
+      .glass-card { padding: 1.5rem; border-radius: 32px; }
+      .top-nav { flex-direction: column; text-align: center; padding: 1rem; }
+      .logo-area h1 { font-size: 1.2rem; }
+      .logo-area img { height: 36px; }
+      .event-title h1 { font-size: 1.8rem; }
+      .event-title .logo-partners { flex-direction: column; gap: 0.5rem; }
+      .event-title .logo-partners img { height: 55px; }
+      .section-title { font-size: 1.2rem; }
+      .form-grid { gap: 1.2rem; }
+      .distance-options { grid-template-columns: 1fr; }
+      .nav-buttons { width: 100%; justify-content: center; flex-wrap: wrap; }
+      .payment-methods { grid-template-columns: 1fr; }
+      .size-options { gap: 0.4rem; }
+      .size-options label { padding: 0.3rem 0.8rem; font-size: 0.8rem; }
+      .modal-content { padding: 1.2rem; max-width: 95%; }
+      .modal-close { font-size: 1.6rem; top: 6px; right: 10px; }
+      .size-chart-img { max-width: 100%; }
+      .modal-btn { padding: 0.7rem 1.5rem; font-size: 0.8rem; }
+      .deadline-banner { font-size: 0.8rem; padding: 0.7rem; }
+      .fee-summary .row { font-size: 0.85rem; }
+      .fee-summary .row.total { font-size: 1.1rem; }
+    }
+    @media (max-width: 480px) {
+      .event-title h1 { font-size: 1.5rem; }
+      .distance-card .dist-label { font-size: 1.2rem; }
+      .submit-btn { font-size: 1rem; padding: 1rem; }
+      .glass-card { padding: 1rem; }
+    }
+
+    /* ---------- SCROLLBAR ---------- */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--vibrant); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--deep); }
+  </style>
+</head>
+<body>
+
+<!-- Decorative Background -->
+<div class="bg-sunburst"></div>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<div class="container">
+  <!-- TOP NAV -->
+  <div class="top-nav">
+    <div class="logo-area">
+      <img src="https://wxyzofficial.sirv.com/SummerRun2027/KATIG.png" alt="KATIG_LOGO">
+      <img src="https://wxyzofficial.sirv.com/SummerRun2027/WARAYA.png" alt="WARAYA LOGO">
+      <img src="https://wxyzofficial.sirv.com/SummerRun2027/CCYDRRM.png" alt="CCYDRRM LOGO">
+      <h1>SUMMER KAPALIGI RUN 2027</h1>
+    </div>
+    <div class="nav-buttons">
+      <button class="nav-btn nav-btn-outline" id="guidelinesBtn"><i class="fas fa-scroll"></i> Guidelines</button>
+      <button class="nav-btn" id="staffLoginBtn"><i class="fas fa-user-lock"></i> Staff Login</button>
+    </div>
+  </div>
+
+  <!-- MAIN CARD -->
+  <div class="glass-card" id="registrationCard">
+    <!-- HERO -->
+    <div class="event-title">
+      <div class="logo-partners">
+        <img src="https://wxyzofficial.sirv.com/SummerRun2027/Label.png" alt="SummerRun 2027 Logo">
+      </div>
+      <h1>SUMMER <span>KAPALIGI</span> RUN 2027</h1>
+      <div class="date-venue">
+        <span><i class="fas fa-map-pin"></i> Catbalogan City, Samar</span>
+        <span><i class="fas fa-users"></i> SSU/SSAT/SSPC/STS Alumni Batch 2001</span>
+      </div>
+    </div>
+
+    <!-- DEADLINE -->
+    <div class="deadline-banner">
+      <i class="fas fa-clock"></i> Early Bird Discount until <strong>April 1, 2027</strong>
+      <i class="fas fa-tag"></i> Register now and save!
+    </div>
+
+    <div class="subhead">
+      <i class="fas fa-shoe-prints"></i> Register now and join the most awaited summer fun run of the year!
+    </div>
+
+    <!-- EVENT INFO -->
+    <div class="info-card">
+      <i class="fas fa-calendar-alt"></i> <strong>Event Date:</strong> Summer 2027 (TBA)
+      <br>
+      <i class="fas fa-flag-checkered"></i> <strong>Race Categories:</strong> 5KM · 10KM · 21KM
+    </div>
+
+    <!-- FORM -->
+    <form id="registrationForm" novalidate>
+
+      <!-- ========== A. PERSONAL INFO ========== -->
+      <div class="section-title"><i class="fas fa-user-circle"></i> Personal Information</div>
+      <div class="form-grid">
+        <div class="input-group">
+          <label><i class="fas fa-user" style="color:var(--vibrant);margin-right:6px;"></i> Full Name *</label>
+          <input type="text" id="fullName" placeholder="e.g., Steven A. Macapañas" required>
+          <div class="hint">First Name M.I. Last Name</div>
+        </div>
+        <div class="input-group">
+          <label><i class="fas fa-birthday-cake" style="color:var(--vibrant);margin-right:6px;"></i> Age *</label>
+          <input type="number" id="age" placeholder="e.g., 25" min="12" max="100" required>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="input-group">
+          <label><i class="fas fa-phone-alt" style="color:var(--vibrant);margin-right:6px;"></i> Contact Number *</label>
+          <input type="tel" id="contactNumber" placeholder="+63 XXX XXX XXXX" required>
+        </div>
+        <div class="input-group">
+          <label><i class="fas fa-map-pin" style="color:var(--vibrant);margin-right:6px;"></i> Address (Municipality/City, Province) *</label>
+          <input type="text" id="address" placeholder="e.g., Catbalogan City, Samar" required>
+        </div>
+      </div>
+
+      <!-- ========== B. RACE REGISTRATION ========== -->
+      <div class="section-title"><i class="fas fa-route"></i> Race Registration *</div>
+      <div class="distance-options" id="distanceOptionsContainer">
+        <div class="distance-card" data-distance="5K">
+          <i class="fas fa-running"></i>
+          <span class="dist-label">5KM</span>
+          <span class="dist-fee">₱1,200.00</span>
+          <span class="dist-route"><i class="fas fa-clock"></i>Assembly: 2:00 AM | Gun Start: 4:00 AM</span>
+          <span class="dist-route"><i class="fas fa-map-marker-alt"></i> SSU Main to SSU Mercedes Campus</span>
+          <input type="radio" name="raceCategory" value="5K" style="display:none;">
+        </div>
+        <div class="distance-card" data-distance="10K">
+          <i class="fas fa-trophy"></i>
+          <span class="dist-label">10KM</span>
+          <span class="dist-fee">₱1,400.00</span>
+          <span class="dist-route"><i class="fas fa-clock"></i> Assembly: 2:00 AM | Gun Start: 3:30 AM</span>
+          <span class="dist-route"><i class="fas fa-map-marker-alt"></i> SSU Main to STEP North Payao Entrance</span>
+          <input type="radio" name="raceCategory" value="10K" style="display:none;">
+        </div>
+        <div class="distance-card" data-distance="21K">
+          <i class="fas fa-crown"></i>
+          <span class="dist-label">21KM</span>
+          <span class="dist-fee">₱1,600.00</span>
+          <span class="dist-route"><i class="fas fa-clock"></i> Assembly: 2:00 AM | Gun Start: 3:00 AM</span>
+          <span class="dist-route"><i class="fas fa-map-marker-alt"></i> SSU Main to Buri Sports Center</span>
+          <input type="radio" name="raceCategory" value="21K" style="display:none;">
+        </div>
+      </div>
+      <div class="selection-info" id="selectionInfo"><i class="fas fa-arrow-right"></i> Select one race category</div>
+
+      <!-- ========== C. SINGLET & FINISHER SHIRT ========== -->
+      <div class="section-title"><i class="fas fa-tshirt"></i> Singlet & Finisher Shirt Sizes</div>
+
+      <div class="input-group">
+        <label><i class="fas fa-tshirt"></i> Preferred Singlet Size *</label>
+        <img src="https://wxyzofficial.sirv.com/WARAYA/singlet%20size%20chart2.jpg" alt="Singlet Size Chart" class="size-chart-img" id="singletChartImg">
+        <div class="size-options">
+          <label><input type="radio" name="singletSize" value="XS" required> XS</label>
+          <label><input type="radio" name="singletSize" value="S"> S</label>
+          <label><input type="radio" name="singletSize" value="M"> M</label>
+          <label><input type="radio" name="singletSize" value="L"> L</label>
+          <label><input type="radio" name="singletSize" value="XL"> XL</label>
+          <label><input type="radio" name="singletSize" value="XXL"> XXL</label>
+          <label><input type="radio" name="singletSize" value="XXXL"> XXXL</label>
+        </div>
+      </div>
+
+      <div class="input-group" style="margin-top:1.2rem;">
+        <label><i class="fas fa-tshirt"></i> Preferred Finisher Shirt Size *</label>
+        <img src="https://wxyzofficial.sirv.com/WARAYA/shirt%20size%20chart.jpg" alt="Shirt Size Chart" class="size-chart-img" id="shirtChartImg">
+        <div class="size-options">
+          <label><input type="radio" name="finisherShirtSize" value="XS" required> XS</label>
+          <label><input type="radio" name="finisherShirtSize" value="S"> S</label>
+          <label><input type="radio" name="finisherShirtSize" value="M"> M</label>
+          <label><input type="radio" name="finisherShirtSize" value="L"> L</label>
+          <label><input type="radio" name="finisherShirtSize" value="XL"> XL</label>
+          <label><input type="radio" name="finisherShirtSize" value="XXL"> XXL</label>
+          <label><input type="radio" name="finisherShirtSize" value="XXXL"> XXXL</label>
+        </div>
+      </div>
+
+      <!-- ========== D. HEALTH DECLARATION ========== -->
+      <div class="section-title"><i class="fas fa-heartbeat"></i> Health Declaration</div>
+      <div class="input-group">
+        <div class="radio-group">
+          <label><input type="radio" name="medicalConditionRadio" id="medicalNone" value="None" checked> <i class="fas fa-check-circle"></i> No known medical condition</label>
+          <label><input type="radio" name="medicalConditionRadio" id="medicalYes" value="Yes"> <i class="fas fa-exclamation-triangle"></i> Yes, I have a medical condition</label>
+        </div>
+        <div id="medicalConditionField" style="display:none; margin-top:10px;">
+          <input type="text" id="medicalConditionText" placeholder="Please specify your medical condition" style="width:100%">
+        </div>
+      </div>
+
+      <!-- ========== E. EVENT ELIGIBILITY QUESTIONS ========== -->
+      <div class="section-title"><i class="fas fa-question-circle"></i> Event Eligibility Questions</div>
+
+      <div class="input-group" style="margin-bottom:1.2rem;">
+        <label><i class="fas fa-moon"></i> Did you participate in the 2025 Christmas Night Run organized by SSU Alumni Batch 2001? *</label>
+        <div class="radio-group">
+          <label><input type="radio" name="nightRun" value="Yes" required> <i class="fas fa-check"></i> Yes</label>
+          <label><input type="radio" name="nightRun" value="No"> <i class="fas fa-times"></i> No</label>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label><i class="fas fa-graduation-cap"></i> Are you an alumna/alumnus of SSU, SSPC, SSAT, or STS? *</label>
+        <div class="radio-group">
+          <label><input type="radio" name="alumni" value="Yes" required> <i class="fas fa-check"></i> Yes</label>
+          <label><input type="radio" name="alumni" value="No"> <i class="fas fa-times"></i> No</label>
+        </div>
+      </div>
+
+      <!-- ========== F. NOTICE AND CONSENT ========== -->
+      <div class="section-title"><i class="fas fa-file-signature"></i> Notice and Consent</div>
+
+      <div class="info-card" style="background:#fff8e0; border-left-color: var(--gold);">
+        <i class="fas fa-undo-alt" style="color:var(--gold);"></i> <strong>1. Refund Policy:</strong> Refunds may be granted for registration cancellations made before the official registration deadline. Cancellations made after the deadline shall no longer be eligible for a refund.
+      </div>
+
+      <div class="info-card" style="background:#fff8e0; border-left-color: var(--gold);">
+        <i class="fas fa-camera" style="color:var(--gold);"></i> <strong>2. Notice on the Use of Photographs:</strong> By registering for the event, participants grant consent to the organizer to capture, use, and publish photographs taken by the official event photographers for documentation, promotional, and publicity purposes, without requiring separate consent for each photograph.
+      </div>
+
+      <label style="display:flex; gap:14px; align-items:flex-start; margin:1rem 0; background:#f8fff2; padding:1rem 1.2rem; border-radius:24px; border:2px solid #d4e8c0;">
+        <input type="checkbox" id="consentCheck" style="width:22px; height:22px; margin-top:2px; accent-color:var(--vibrant);">
+        <span style="font-size:0.9rem; font-weight:500; color:#1a5a1a;">I have read and agree to the Refund Policy and the Notice on the Use of Photographs. *</span>
+      </label>
+
+      <!-- SUBMIT BUTTON -->
+      <button type="button" class="submit-btn" id="proceedBtn">
+        <span><i class="fas fa-credit-card"></i> Proceed to Payment</span>
+      </button>
+
+    </form>
+  </div>
+</div>
+
+<!-- ========== SIZE CHART MODAL ========== -->
+<div id="sizeChartModal" class="modal-overlay">
+  <div class="modal-content" id="modalContent">
+    <button class="modal-close" id="closeModalBtn"><i class="fas fa-times"></i></button>
+    <img id="chartImage" src="" alt="Size Chart">
+  </div>
+</div>
+
+<!-- ========== TOAST CONTAINER ========== -->
+<div id="toastContainer" class="toast-container"></div>
+
+<!-- ========== PAYMENT MODAL ========== -->
+<div id="paymentModal" class="modal-overlay" style="z-index:2500;">
+  <div class="modal-content" style="max-width:700px; width:100%;">
+    <button class="modal-close" id="closePaymentModalBtn"><i class="fas fa-times"></i></button>
+    <h2 style="color:var(--deep); font-weight:900; font-size:1.6rem; margin-bottom:0.3rem; text-align:center;">
+      <i class="fas fa-receipt" style="color:var(--vibrant);"></i> Payment Summary
+    </h2>
+    <p style="color:#4a7a4a; font-size:0.85rem; margin-bottom:1rem; text-align:center;">Review your registration details and complete payment.</p>
+
+    <!-- REGISTRATION SUMMARY -->
+    <div class="fee-summary" id="paymentSummary">
+      <div class="row"><span>Participant</span><span id="payName" style="font-weight:600;">—</span></div>
+      <div class="row"><span>Race Category</span><span id="payCategory" style="font-weight:600;">—</span></div>
+      <div class="row"><span>Route</span><span id="payRoute" style="font-weight:500; font-size:0.85rem; text-align:right; max-width:60%;">—</span></div>
+      <div class="row"><span>Standard Fee</span><span id="payStandard">—</span></div>
+      <div class="row"><span>Discount</span><span id="payDiscount">—</span></div>
+      <div class="row total"><span>Final Amount</span><span class="amount" id="payFinal">₱0.00</span></div>
+      <div id="discountMessage" class="standard-msg"><i class="fas fa-info-circle"></i> Standard registration fee applies.</div>
+    </div>
+
+    <!-- PAYMENT INSTRUCTIONS -->
+    <div style="width:100%; margin:1rem 0;">
+      <h4 style="font-weight:700; color:var(--deep); margin-bottom:0.6rem;"><i class="fas fa-wallet" style="color:var(--vibrant);"></i> Payment Instructions</h4>
+      <div class="payment-methods">
+        <div class="payment-card">
+          <i class="fas fa-mobile-alt"></i>
+          <div class="label">GCash</div>
+          <div class="detail">Account: 09196772075</div>
+          <div class="detail" style="font-size:0.7rem; color:#5a7a5a;">(JO**C R.)</div>
+        </div>
+        <div class="payment-card">
+          <i class="fas fa-university"></i>
+          <div class="label">Bank Transfer</div>
+          <div class="detail">BDO: 006060248763</div>
+          <div class="detail" style="font-size:0.7rem; color:#5a7a5a;">(Jovic B. Rapanan)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REFERENCE NUMBER -->
+    <div class="input-group" style="width:100%; margin-bottom:1rem;">
+      <label><i class="fas fa-receipt" style="color:var(--vibrant);"></i> Payment Reference Number *</label>
+      <input type="text" id="paymentReference" placeholder="e.g., GCASH-1234567890" required>
+      <div class="hint">Enter the transaction reference number from your payment confirmation.</div>
+    </div>
+
+    <!-- UPLOAD SCREENSHOT -->
+    <div class="input-group" style="width:100%;">
+      <label><i class="fas fa-file-image" style="color:var(--vibrant);"></i> Upload Payment Screenshot *</label>
+      <div class="receipt-upload" id="paymentUploadArea">
+        <i class="fas fa-cloud-upload-alt"></i>
+        <div class="file-name" id="payFileName">Click or drag to upload screenshot</div>
+        <div class="file-size" id="payFileSize">JPG, JPEG, PNG · Max 10MB</div>
+        <input type="file" id="paymentFile" accept="image/jpeg,image/jpg,image/png">
+      </div>
+      <div id="paymentPreviewContainer" style="display:none; margin-top:0.8rem; text-align:center;">
+        <img id="paymentPreview" style="max-width:100%; max-height:180px; border-radius:16px; border:2px solid #d4e8c0;">
+        <button type="button" id="removePaymentImageBtn" class="modal-btn modal-btn-secondary" style="margin-top:0.5rem; padding:0.4rem 1.2rem; font-size:0.8rem;">
+          <i class="fas fa-trash"></i> Remove
+        </button>
+      </div>
+      <div class="hint">Attach a clear screenshot or photo of your payment confirmation.</div>
+    </div>
+
+    <!-- SUBMIT -->
+    <button type="button" class="submit-btn" id="submitRegistrationBtn" style="margin-top:1.5rem; background:linear-gradient(135deg,var(--deep),var(--vibrant));">
+      <span><i class="fas fa-flag-checkered"></i> Submit Registration</span>
+      <span id="paymentLoadingSpinner" style="display:none;"><i class="fas fa-spinner fa-spin"></i></span>
+    </button>
+  </div>
+</div>
+
+<!-- ========== SUCCESS MODAL ========== -->
+<div id="successModal" class="modal-overlay" style="z-index:3500;">
+  <div class="modal-content" style="max-width:480px;">
+    <div style="text-align:center; width:100%;">
+      <div style="font-size:4rem; margin-bottom:0.5rem;">
+        <i class="fas fa-check-circle" style="color:var(--vibrant);"></i>
+      </div>
+      <h3 style="color:var(--deep); font-size:1.8rem; font-weight:900; margin-bottom:0.5rem;">Registration Submitted!</h3>
+      <p style="color:#4a7a4a; font-size:1rem; margin-bottom:0.5rem;">Your registration and proof of payment have been successfully submitted and are now pending verification.</p>
+      <p style="color:#3a6a3a; font-size:0.9rem; margin-bottom:0.3rem;"><strong>Registration Reference:</strong></p>
+      <p id="successRefId" style="font-size:1.2rem; font-weight:800; color:var(--vibrant); background:var(--cream); padding:0.5rem 1rem; border-radius:16px; display:inline-block; border:2px solid var(--lime); word-break:break-all;">—</p>
+      <p style="font-size:0.85rem; font-style:italic; color:#4a7a4a; margin-top:1rem;">
+        <i class="fas fa-heart" style="color:var(--gold);"></i> Run with Purpose · Run with Pride
+      </p>
+    </div>
+    <div class="modal-buttons">
+      <button class="modal-btn modal-btn-primary" id="successOkBtn">
+        <i class="fas fa-thumbs-up"></i> Awesome!
+      </button>
+      <button class="modal-btn modal-btn-secondary" id="successCloseBtn">
+        <i class="fas fa-times"></i> Close
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== FIREBASE SCRIPT ========== -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+  import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBjn2cLYGJph0i9sK1dFdk3faT19NM-he0",
+  authDomain: "summerrun2027.firebaseapp.com",
+  projectId: "summerrun2027",
+  storageBucket: "summerrun2027.firebasestorage.app",
+  messagingSenderId: "697173992219",
+  appId: "1:697173992219:web:bb309bc92ffc45e4cfe9be",
+  measurementId: "G-QRGPMJRB9T"
+};
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  /* ========== DOM ELEMENTS ========== */
+  const form = document.getElementById('registrationForm');
+  const proceedBtn = document.getElementById('proceedBtn');
+  const toastContainer = document.getElementById('toastContainer');
+
+  // Size chart
+  const chartModal = document.getElementById('sizeChartModal');
+  const chartImage = document.getElementById('chartImage');
+  const closeModalBtn = document.getElementById('closeModalBtn');
+
+  // Medical
+  const medicalNone = document.getElementById('medicalNone');
+  const medicalYes = document.getElementById('medicalYes');
+  const medicalConditionField = document.getElementById('medicalConditionField');
+  const medicalConditionText = document.getElementById('medicalConditionText');
+
+  // Race cards
+  const distanceCards = document.querySelectorAll('.distance-card');
+  const selectionInfo = document.getElementById('selectionInfo');
+  let selectedRace = '';
+  let selectedRaceFee = 0;
+  let selectedRaceRoute = '';
+
+  // Payment modal
+  const paymentModal = document.getElementById('paymentModal');
+  const closePaymentModalBtn = document.getElementById('closePaymentModalBtn');
+  const payName = document.getElementById('payName');
+  const payCategory = document.getElementById('payCategory');
+  const payRoute = document.getElementById('payRoute');
+  const payStandard = document.getElementById('payStandard');
+  const payDiscount = document.getElementById('payDiscount');
+  const payFinal = document.getElementById('payFinal');
+  const discountMessage = document.getElementById('discountMessage');
+
+  // Payment fields
+  const paymentReference = document.getElementById('paymentReference');
+  const paymentUploadArea = document.getElementById('paymentUploadArea');
+  const paymentFile = document.getElementById('paymentFile');
+  const payFileName = document.getElementById('payFileName');
+  const payFileSize = document.getElementById('payFileSize');
+  const paymentPreviewContainer = document.getElementById('paymentPreviewContainer');
+  const paymentPreview = document.getElementById('paymentPreview');
+  const removePaymentImageBtn = document.getElementById('removePaymentImageBtn');
+  const submitRegistrationBtn = document.getElementById('submitRegistrationBtn');
+  const paymentLoadingSpinner = document.getElementById('paymentLoadingSpinner');
+
+  // Success modal
+  const successModal = document.getElementById('successModal');
+  const successRefId = document.getElementById('successRefId');
+  const successOkBtn = document.getElementById('successOkBtn');
+  const successCloseBtn = document.getElementById('successCloseBtn');
+
+  /* ========== CONSTANTS ========== */
+  const FEES = { '5K': 1200, '10K': 1400, '21K': 1600 };
+  const DISCOUNTED = { '5K': 1000, '10K': 1200, '21K': 1400 };
+  const ROUTES = {
+    '5K': 'SSU Main to SSU Mercedes Campus',
+    '10K': 'SSU Main to STEP North Payao Entrance',
+    '21K': 'SSU Main to Buri Sports Center'
+  };
+
+  // Image compression constants
+  const MAX_IMAGE_SIZE_MB = 10;
+  const MAX_COMPRESSED_BYTES = 800 * 1024; // 800KB target for Firestore doc limit
+
+  let paymentScreenshotBase64 = '';
+  let isSubmitting = false;
+
+  /* ========== HELPER FUNCTIONS ========== */
+
+  function showToast(message, type = 'success') {
+    const toast = document.createElement('div');
+    toast.className = `toast-notification ${type}`;
+    toast.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i> ${message}`;
+    toastContainer.appendChild(toast);
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      setTimeout(() => toast.remove(), 400);
+    }, 4000);
+  }
+
+  // Discount ONLY if YES on either eligibility question
+  function getEligibility() {
+    const nightRun = document.querySelector('input[name="nightRun"]:checked')?.value === 'Yes';
+    const alumni = document.querySelector('input[name="alumni"]:checked')?.value === 'Yes';
+
+    let discountEligible = false;
+    let discountReason = '';
+
+    if (nightRun) {
+      discountEligible = true;
+      discountReason = '2025 Christmas Night Run participant';
+    } else if (alumni) {
+      discountEligible = true;
+      discountReason = 'SSU/SSPC/SSAT/STS alumnus/alumna';
+    }
+
+    return {
+      nightRun,
+      alumni,
+      discountEligible,
+      discountReason
+    };
+  }
+
+  function computeFee(raceCategory) {
+    if (!raceCategory) return { standard: 0, discounted: 0, final: 0, discountAmount: 0 };
+    const standard = FEES[raceCategory] || 0;
+    const discounted = DISCOUNTED[raceCategory] || 0;
+    const elig = getEligibility();
+    const final = elig.discountEligible ? discounted : standard;
+    const discountAmount = elig.discountEligible ? (standard - discounted) : 0;
+    return { standard, discounted, final, discountAmount };
+  }
+
+  /* ========== RACE SELECTION ========== */
+  function initRaceCards() {
+    distanceCards.forEach(card => {
+      const radio = card.querySelector('input[name="raceCategory"]');
+      card.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!radio.checked) {
+          distanceCards.forEach(c => c.querySelector('input[name="raceCategory"]').checked = false);
+          radio.checked = true;
+        } else {
+          radio.checked = false;
+        }
+        updateRaceSelection();
+      });
+    });
+  }
+
+  function updateRaceSelection() {
+    let found = false;
+    distanceCards.forEach(card => {
+      const radio = card.querySelector('input[name="raceCategory"]');
+      if (radio.checked) {
+        card.classList.add('selected');
+        selectedRace = radio.value;
+        selectedRaceFee = FEES[selectedRace] || 0;
+        selectedRaceRoute = ROUTES[selectedRace] || '';
+        found = true;
+      } else {
+        card.classList.remove('selected');
+      }
+    });
+    if (found) {
+      selectionInfo.innerHTML = `<i class="fas fa-check-circle"></i> Selected: ${selectedRace} — ${selectedRaceRoute}`;
+      selectionInfo.style.color = "var(--deep)";
+    } else {
+      selectedRace = '';
+      selectedRaceFee = 0;
+      selectedRaceRoute = '';
+      selectionInfo.innerHTML = `<i class="fas fa-arrow-right"></i> Select one race category`;
+      selectionInfo.style.color = "";
+    }
+  }
+
+  /* ========== MEDICAL FIELD ========== */
+  function toggleMedicalField() {
+    if (medicalYes.checked) {
+      medicalConditionField.style.display = 'block';
+      medicalConditionText.required = true;
+    } else {
+      medicalConditionField.style.display = 'none';
+      medicalConditionText.required = false;
+      medicalConditionText.value = '';
+    }
+  }
+  medicalNone.addEventListener('change', toggleMedicalField);
+  medicalYes.addEventListener('change', toggleMedicalField);
+  toggleMedicalField();
+
+  /* ========== SIZE CHART MODALS ========== */
+  document.querySelectorAll('.size-chart-img').forEach(img => {
+    img.addEventListener('click', function() {
+      chartImage.src = this.src;
+      chartModal.classList.add('active');
+    });
+  });
+  closeModalBtn.addEventListener('click', () => chartModal.classList.remove('active'));
+  chartModal.addEventListener('click', function(e) {
+    if (e.target === this) chartModal.classList.remove('active');
+  });
+
+  /* ========== VALIDATION (before payment modal) ========== */
+  function validateRegistration() {
+    // Personal info
+    const fullName = document.getElementById('fullName').value.trim();
+    const age = parseInt(document.getElementById('age').value);
+    const contactNumber = document.getElementById('contactNumber').value.trim();
+    const address = document.getElementById('address').value.trim();
+
+    if (!fullName) return { valid: false, msg: 'Please enter your full name.', focus: 'fullName' };
+    if (!age || age < 12 || age > 100) return { valid: false, msg: 'Please enter a valid age (12–100).', focus: 'age' };
+    if (!contactNumber) return { valid: false, msg: 'Please enter your contact number.', focus: 'contactNumber' };
+    if (!address) return { valid: false, msg: 'Please enter your address.', focus: 'address' };
+
+    // Race selection
+    if (!selectedRace) return { valid: false, msg: 'Please select a race category.', focus: null };
+
+    // Singlet & shirt
+    if (!document.querySelector('input[name="singletSize"]:checked')) return { valid: false, msg: 'Please select a singlet size.', focus: null };
+    if (!document.querySelector('input[name="finisherShirtSize"]:checked')) return { valid: false, msg: 'Please select a finisher shirt size.', focus: null };
+
+    // Medical
+    if (medicalYes.checked && !medicalConditionText.value.trim()) {
+      return { valid: false, msg: 'Please specify your medical condition.', focus: 'medicalConditionText' };
+    }
+
+    // Eligibility questions
+    if (!document.querySelector('input[name="nightRun"]:checked')) return { valid: false, msg: 'Please answer the 2025 Christmas Night Run question.', focus: null };
+    if (!document.querySelector('input[name="alumni"]:checked')) return { valid: false, msg: 'Please answer the alumni question.', focus: null };
+
+    // Consent
+    if (!document.getElementById('consentCheck').checked) return { valid: false, msg: 'Please accept the Notice and Consent.', focus: 'consentCheck' };
+
+    return { valid: true };
+  }
+
+  /* ========== PROCEED TO PAYMENT ========== */
+  proceedBtn.addEventListener('click', () => {
+    const check = validateRegistration();
+    if (!check.valid) {
+      showToast(check.msg, 'error');
+      if (check.focus) {
+        const el = document.getElementById(check.focus);
+        if (el) el.focus();
+      }
+      return;
+    }
+
+    // Populate payment modal
+    const fullName = document.getElementById('fullName').value.trim();
+    const elig = getEligibility();
+    const fee = computeFee(selectedRace);
+
+    payName.textContent = fullName;
+    payCategory.textContent = selectedRace;
+    payRoute.textContent = selectedRaceRoute;
+    payStandard.textContent = `₱${fee.standard.toFixed(2)}`;
+    payDiscount.textContent = fee.discountAmount > 0 ? `-₱${fee.discountAmount.toFixed(2)}` : '₱0.00';
+    payFinal.textContent = `₱${fee.final.toFixed(2)}`;
+
+    if (elig.discountEligible) {
+      discountMessage.className = 'discount-msg';
+      discountMessage.innerHTML = `<i class="fas fa-tag"></i> Congratulations! You qualify for the discounted rate (${elig.discountReason}).`;
+    } else {
+      discountMessage.className = 'standard-msg';
+      discountMessage.innerHTML = `<i class="fas fa-info-circle"></i> Standard registration fee applies.`;
+    }
+
+    // Reset payment fields
+    paymentReference.value = '';
+    paymentScreenshotBase64 = '';
+    paymentFile.value = '';
+    paymentUploadArea.classList.remove('has-file');
+    payFileName.textContent = 'Click or drag to upload screenshot';
+    payFileSize.textContent = 'JPG, JPEG, PNG · Max 10MB';
+    paymentPreviewContainer.style.display = 'none';
+    paymentPreview.src = '';
+
+    paymentModal.classList.add('active');
+  });
+
+  closePaymentModalBtn.addEventListener('click', () => paymentModal.classList.remove('active'));
+  paymentModal.addEventListener('click', function(e) {
+    if (e.target === this) paymentModal.classList.remove('active');
+  });
+
+  /* ========== IMAGE COMPRESSION (Canvas) ========== */
+  function compressImage(file, callback) {
+    if (file.size > MAX_IMAGE_SIZE_MB * 1024 * 1024) {
+      showToast(`File size exceeds ${MAX_IMAGE_SIZE_MB}MB limit.`, 'error');
+      callback(null);
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        let width = img.width;
+        let height = img.height;
+
+        // Resize if too large
+        const maxDim = 1200;
+        if (width > maxDim || height > maxDim) {
+          if (width > height) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          } else {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+        }
+
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+
+        // Iterate quality to meet target size
+        let quality = 0.85;
+        let dataUrl = canvas.toDataURL('image/jpeg', quality);
+        let attempts = 0;
+
+        while (dataUrl.length * 0.75 > MAX_COMPRESSED_BYTES && quality > 0.2 && attempts < 10) {
+          quality -= 0.1;
+          dataUrl = canvas.toDataURL('image/jpeg', quality);
+          attempts++;
+        }
+
+        // Final check
+        if (dataUrl.length * 0.75 > MAX_COMPRESSED_BYTES) {
+          showToast('Image could not be compressed sufficiently. Please upload a smaller screenshot.', 'error');
+          callback(null);
+          return;
+        }
+
+        callback(dataUrl);
+      };
+      img.onerror = function() {
+        showToast('Invalid image file.', 'error');
+        callback(null);
+      };
+      img.src = e.target.result;
+    };
+    reader.onerror = function() {
+      showToast('Error reading file.', 'error');
+      callback(null);
+    };
+    reader.readAsDataURL(file);
+  }
+
+  /* ========== PAYMENT FILE UPLOAD ========== */
+  paymentUploadArea.addEventListener('click', function(e) {
+    if (e.target.tagName !== 'INPUT') {
+      paymentFile.click();
+    }
+  });
+
+  paymentFile.addEventListener('change', function(e) {
+    const file = this.files[0];
+    if (!file) return;
+
+    // Validate type
+    const validTypes = ['image/jpeg', 'image/jpg', 'image/png'];
+    if (!validTypes.includes(file.type)) {
+      showToast('Please upload a JPG or PNG image.', 'error');
+      this.value = '';
+      return;
+    }
+
+    compressImage(file, function(base64) {
+      if (base64) {
+        paymentScreenshotBase64 = base64;
+        paymentUploadArea.classList.add('has-file');
+        payFileName.textContent = file.name;
+        payFileSize.textContent = (file.size / 1024 / 1024).toFixed(2) + ' MB (compressed)';
+        paymentPreview.src = base64;
+        paymentPreviewContainer.style.display = 'block';
+      }
+    });
+  });
+
+  paymentUploadArea.addEventListener('dragover', function(e) {
+    e.preventDefault();
+    this.style.borderColor = 'var(--vibrant)';
+    this.style.background = '#f0ffe0';
+  });
+  paymentUploadArea.addEventListener('dragleave', function(e) {
+    e.preventDefault();
+    this.style.borderColor = '';
+    this.style.background = '';
+  });
+  paymentUploadArea.addEventListener('drop', function(e) {
+    e.preventDefault();
+    this.style.borderColor = '';
+    this.style.background = '';
+    const files = e.dataTransfer.files;
+    if (files.length > 0) {
+      paymentFile.files = files;
+      paymentFile.dispatchEvent(new Event('change'));
+    }
+  });
+
+  removePaymentImageBtn.addEventListener('click', function() {
+    paymentScreenshotBase64 = '';
+    paymentFile.value = '';
+    paymentUploadArea.classList.remove('has-file');
+    payFileName.textContent = 'Click or drag to upload screenshot';
+    payFileSize.textContent = 'JPG, JPEG, PNG · Max 10MB';
+    paymentPreviewContainer.style.display = 'none';
+    paymentPreview.src = '';
+  });
+
+  /* ========== SUBMIT REGISTRATION ========== */
+  submitRegistrationBtn.addEventListener('click', async () => {
+    if (isSubmitting) return;
+
+    // Validate payment fields
+    if (!paymentReference.value.trim()) {
+      showToast('Please enter the payment reference number.', 'error');
+      paymentReference.focus();
+      return;
+    }
+
+    if (!paymentScreenshotBase64) {
+      showToast('Please upload a payment screenshot.', 'error');
+      return;
+    }
+
+    // Re-validate all registration data
+    const check = validateRegistration();
+    if (!check.valid) {
+      showToast(check.msg, 'error');
+      paymentModal.classList.remove('active');
+      if (check.focus) {
+        const el = document.getElementById(check.focus);
+        if (el) el.focus();
+      }
+      return;
+    }
+
+    isSubmitting = true;
+    submitRegistrationBtn.disabled = true;
+    paymentLoadingSpinner.style.display = 'inline-block';
+
+    try {
+      // Anonymous auth
+      await signInAnonymously(auth);
+      const user = auth.currentUser;
+      const uid = user ? user.uid : 'anonymous';
+
+      // Gather data
+      const fullName = document.getElementById('fullName').value.trim();
+      const age = parseInt(document.getElementById('age').value);
+      const contactNumber = document.getElementById('contactNumber').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const singletSize = document.querySelector('input[name="singletSize"]:checked').value;
+      const finisherShirtSize = document.querySelector('input[name="finisherShirtSize"]:checked').value;
+      const nightRun = document.querySelector('input[name="nightRun"]:checked').value === 'Yes';
+      const alumni = document.querySelector('input[name="alumni"]:checked').value === 'Yes';
+      const elig = getEligibility();
+      const fee = computeFee(selectedRace);
+      const medicalCondition = medicalYes.checked ? (medicalConditionText.value.trim() || 'Specified condition') : 'None';
+      const healthDeclaration = medicalYes.checked ? 'Yes' : 'No';
+      const medicalConditionDetails = medicalYes.checked ? medicalConditionText.value.trim() : '';
+
+      // Generate registration reference
+      const refId = 'SUMMER-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).substring(2, 6).toUpperCase();
+
+      const payload = {
+        registrationReference: refId,
+        fullName,
+        age,
+        contactNumber,
+        address,
+        singletSize,
+        finisherShirtSize,
+        raceCategory: selectedRace,
+        raceRoute: selectedRaceRoute,
+        standardRegistrationFee: fee.standard,
+        discountAmount: fee.discountAmount,
+        finalAmount: fee.final,
+        participatedIn2025ChristmasNightRun: nightRun,
+        isSSUAlumni: alumni,
+        isEarlyBird: false,
+        discountEligible: elig.discountEligible,
+        discountReason: elig.discountReason || 'None',
+        healthDeclaration,
+        medicalConditionDetails,
+        paymentReferenceNumber: paymentReference.value.trim(),
+        paymentScreenshotBase64: paymentScreenshotBase64,
+        paymentStatus: 'Pending Verification',
+        registrationStatus: 'Pending Review',
+        consentAccepted: true,
+        registeredAt: serverTimestamp(),
+        uid: uid
+      };
+
+      await addDoc(collection(db, "summerrun_2027_registrations"), payload);
+
+      // Success
+      showToast('Registration submitted successfully!', 'success');
+      paymentModal.classList.remove('active');
+
+      // Show success modal with reference
+      successRefId.textContent = refId;
+      successModal.classList.add('active');
+
+      // Reset form
+      form.reset();
+      medicalNone.checked = true;
+      toggleMedicalField();
+      distanceCards.forEach(c => c.querySelector('input[name="raceCategory"]').checked = false);
+      selectedRace = '';
+      selectedRaceFee = 0;
+      selectedRaceRoute = '';
+      updateRaceSelection();
+
+      // Reset payment
+      paymentScreenshotBase64 = '';
+      paymentFile.value = '';
+      paymentUploadArea.classList.remove('has-file');
+      payFileName.textContent = 'Click or drag to upload screenshot';
+      payFileSize.textContent = 'JPG, JPEG, PNG · Max 10MB';
+      paymentPreviewContainer.style.display = 'none';
+      paymentPreview.src = '';
+
+    } catch (error) {
+      console.error("Registration error:", error);
+      showToast('Registration failed: ' + (error.message || 'Unknown error'), 'error');
+    } finally {
+      isSubmitting = false;
+      submitRegistrationBtn.disabled = false;
+      paymentLoadingSpinner.style.display = 'none';
+    }
+  });
+
+  /* ========== SUCCESS MODAL HANDLERS ========== */
+  function closeSuccess() {
+    successModal.classList.remove('active');
+  }
+  successOkBtn.addEventListener('click', closeSuccess);
+  successCloseBtn.addEventListener('click', closeSuccess);
+  successModal.addEventListener('click', function(e) {
+    if (e.target === this) closeSuccess();
+  });
+
+  /* ========== NAVIGATION ========== */
+  document.getElementById('staffLoginBtn')?.addEventListener('click', () => window.location.href = 'login.html');
+  document.getElementById('guidelinesBtn')?.addEventListener('click', () => window.location.href = 'guidelines.html');
+
+  /* ========== AUTH STATE ========== */
+  onAuthStateChanged(auth, (user) => {
+    if (user) console.log("Anonymous user ready for SummerRun 2027");
+  });
+
+  /* ========== INIT ========== */
+  initRaceCards();
+  updateRaceSelection();
+
+</script>
+</body>
+</html>
