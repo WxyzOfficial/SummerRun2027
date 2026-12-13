@@ -588,7 +588,7 @@
       font-size: 0.85rem;
       text-align: center;
       margin: 0.5rem 0;
-      display: flex; align-items: center; gap: 8px;
+      display: none; align-items: center; gap: 8px;
       justify-content: center;
     }
 
@@ -828,7 +828,7 @@
       </div>
 
       <!-- ========== E. EVENT ELIGIBILITY QUESTIONS ========== -->
-      <div class="section-title"><i class="fas fa-question-circle"></i> Event Eligibility Questions</div>
+      <div class="section-title"><i class="fas fa-question-circle"></i> Discount Eligibility Questions</div>
 
       <div class="input-group" style="margin-bottom:1.2rem;">
         <label><i class="fas fa-moon"></i> Did you participate in the 2025 Christmas Night Run organized by SSU Alumni Batch 2001? *</label>
@@ -887,14 +887,14 @@
           <div class="payment-card">
             <i class="fas fa-mobile-alt"></i>
             <div class="label">GCash</div>
-            <div class="detail">Account: 09196772075</div>
-            <div class="detail" style="font-size:0.7rem; color:#5a7a5a;">(JO**C R.)</div>
+            <div class="detail">Account: 09054049658</div>
+            <div class="detail" style="font-size:0.7rem; color:#5a7a5a;">(DE***S C.)</div>
           </div>
           <div class="payment-card">
             <i class="fas fa-university"></i>
             <div class="label">Bank Transfer</div>
-            <div class="detail">BDO: 006060248763</div>
-            <div class="detail" style="font-size:0.7rem; color:#5a7a5a;">(Jovic B. Rapanan)</div>
+            <div class="detail">PNB: 313211349689</div>
+            <div class="detail" style="font-size:0.7rem; color:#5a7a5a;">(De***s C.)</div>
           </div>
         </div>
       </div>
@@ -1171,15 +1171,30 @@ const firebaseConfig = {
     payDiscount.textContent = fee.discountAmount > 0 ? `-₱${fee.discountAmount.toFixed(2)}` : '₱0.00';
     payFinal.textContent = fee.final > 0 ? `₱${fee.final.toFixed(2)}` : '₱0.00';
 
-    if (elig.discountEligible) {
-      discountMessage.className = 'discount-msg';
-      discountMessage.innerHTML = `<i class="fas fa-tag"></i> Congratulations! You qualify for the discounted rate (${elig.discountReason}).`;
-      discountReminder.style.display = 'block';
-    } else {
-      discountMessage.className = 'standard-msg';
-      discountMessage.innerHTML = `<i class="fas fa-info-circle"></i> Standard registration fee applies.`;
-      discountReminder.style.display = 'none';
-    }
+if (elig.discountEligible) {
+  discountMessage.className = 'discount-msg';
+  discountMessage.style.display = 'block'; // Ensure visible
+  discountMessage.innerHTML = `
+    <div style="display: flex; align-items: flex-start; gap: 10px;">
+        <div>
+            <p style="margin: 0 0 10px 0;">
+                Congratulations! You qualify for the discounted rate (${elig.discountReason}).
+            </p>
+            <p style="margin: 0;">
+                <strong>Reminder:</strong> Please bring your Proof of Attendance or proof of graduation from 
+                <strong>STS, SSAT, SSPC, or SSU</strong>, or any supporting document verifying your eligibility 
+                for the discount. These documents will be required for verification when claiming your race kit.
+            </p>
+        </div>
+    </div>
+  `;
+  discountReminder.style.display = 'block';
+} else {
+  // Hide the congratulation message entirely
+  discountMessage.style.display = 'none';
+  discountMessage.innerHTML = ''; // optional: clear content
+  discountReminder.style.display = 'none';
+}
   }
 
   /* ========== RACE SELECTION ========== */
