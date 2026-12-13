@@ -760,6 +760,36 @@
             <option value="unpaid">Under Review</option>
           </select>
         </div>
+
+        <!-- NEW: Singlet Size Filter -->
+        <div class="filter-group">
+          <label><i class="fas fa-tshirt"></i> Singlet Size</label>
+          <select id="singletFilterSelect">
+            <option value="all">All Sizes</option>
+            <option value="XS">XS</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="XXL">XXL</option>
+            <option value="XXXL">XXXL</option>
+          </select>
+        </div>
+
+        <!-- NEW: Finisher Shirt Size Filter -->
+        <div class="filter-group">
+          <label><i class="fas fa-tshirt"></i> Finisher Shirt Size</label>
+          <select id="shirtFilterSelect">
+            <option value="all">All Sizes</option>
+            <option value="XS">XS</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="XXL">XXL</option>
+            <option value="XXXL">XXXL</option>
+          </select>
+        </div>
         
         <div class="filter-actions">
           <button id="clearFiltersBtn" class="clear-filters-btn"><i class="fas fa-undo"></i> Clear</button>
@@ -772,9 +802,9 @@
       <div class="table-wrapper">
         <table id="registrationsTable">
           <thead>
-            <tr><th>Full Name</th><th>Age</th><th>Gender</th><th>Distance</th><th>Shirt</th><th>Contact</th><th>Payment</th><th>Receipt</th><th>Actions</th></tr>
+            <tr><th>Full Name</th><th>Age</th><th>Gender</th><th>Distance</th><th>Singlet</th><th>Shirt</th><th>Contact</th><th>Payment</th><th>Receipt</th><th>Actions</th></tr>
           </thead>
-          <tbody id="tableBody"><tr><td colspan="9" class="empty-state"><i class="fas fa-spinner fa-spin" style="font-size:1.5rem; display:block; margin-bottom:0.5rem;"></i> Loading registrations...</td></tr>
+          <tbody id="tableBody"><tr><td colspan="10" class="empty-state"><i class="fas fa-spinner fa-spin" style="font-size:1.5rem; display:block; margin-bottom:0.5rem;"></i> Loading registrations...</td></tr>
           </tbody>
         </table>
       </div>
@@ -956,6 +986,8 @@ const firebaseConfig = {
     ageFilter: document.getElementById('ageFilterSelect'),
     distanceFilter: document.getElementById('distanceFilterSelect'),
     paymentFilter: document.getElementById('paymentFilterSelect'),
+    singletFilter: document.getElementById('singletFilterSelect'),   // NEW
+    shirtFilter: document.getElementById('shirtFilterSelect'),      // NEW
     exportBtn: document.getElementById('exportCsvBtn'),
     clearFiltersBtn: document.getElementById('clearFiltersBtn'),
     filterStatsDiv: document.getElementById('filterStats'),
@@ -1426,6 +1458,8 @@ const firebaseConfig = {
     const ageVal = DOM.ageFilter.value;
     const distanceVal = DOM.distanceFilter.value;
     const paymentVal = DOM.paymentFilter.value;
+    const singletVal = DOM.singletFilter.value;   // NEW
+    const shirtVal = DOM.shirtFilter.value;       // NEW
 
     return allRegistrations.filter(reg => {
       if (!matchesSearch(reg, searchTerm)) return false;
@@ -1433,6 +1467,8 @@ const firebaseConfig = {
       if (distanceVal && reg.raceCategory !== distanceVal) return false;
       if (paymentVal === 'paid' && !isPaid(reg)) return false;
       if (paymentVal === 'unpaid' && isPaid(reg)) return false;
+      if (singletVal !== 'all' && reg.singletSize !== singletVal) return false;   // NEW
+      if (shirtVal !== 'all' && reg.finisherShirtSize !== shirtVal) return false; // NEW
       return true;
     });
   }
@@ -1496,7 +1532,7 @@ const firebaseConfig = {
     updateFilterStats(filtered.length);
 
     if (filtered.length === 0) {
-      DOM.tableBody.innerHTML = '<tr><td colspan="9" class="empty-state"><i class="fas fa-search" style="font-size:2rem; display:block; margin-bottom:0.5rem; opacity:0.3;"></i> No registrations match your filters</td></tr>';
+      DOM.tableBody.innerHTML = '<tr><td colspan="10" class="empty-state"><i class="fas fa-search" style="font-size:2rem; display:block; margin-bottom:0.5rem; opacity:0.3;"></i> No registrations match your filters</td></tr>';
       return;
     }
     
@@ -1506,6 +1542,7 @@ const firebaseConfig = {
         <td>${reg.age || '—'}</td>
         <td>${reg.gender || '—'}</td>
         <td><span class="distance-badge">${reg.raceCategory || '—'}</span></td>
+        <td>${reg.singletSize || '—'}</td>
         <td>${reg.finisherShirtSize || '—'}</td>
         <td>${reg.contactNumber || '—'}</td>
         <td>${getPaymentStatusBadge(reg)}</td>
@@ -1638,6 +1675,8 @@ const firebaseConfig = {
     DOM.ageFilter.value = 'all';
     DOM.distanceFilter.value = '';
     DOM.paymentFilter.value = 'all';
+    DOM.singletFilter.value = 'all';   // NEW
+    DOM.shirtFilter.value = 'all';     // NEW
     renderTable();
   }
   
@@ -1661,9 +1700,9 @@ const firebaseConfig = {
   DOM.exportBtn?.addEventListener('click', () => {
     const filtered = getFilteredRegistrations();
     if (!filtered.length) { showToast('No data to export', true); return; }
-    let csvRows = [["Full Name","Age","Gender","Race Category","Finisher Shirt Size","Singlet Size","Contact","Address","Medical Condition","Payment Status","Final Amount","Reference Number"]];
+    let csvRows = [["Full Name","Age","Gender","Race Category","Singlet Size","Finisher Shirt Size","Contact","Address","Medical Condition","Payment Status","Final Amount","Reference Number"]];
     filtered.forEach(r => {
-      csvRows.push([r.fullName, r.age, r.gender, r.raceCategory || 'N/A', r.finisherShirtSize, r.singletSize || 'N/A', r.contactNumber, r.address || '', r.medicalConditionDetails || 'None', isPaid(r) ? 'Paid' : 'Under Review', r.finalAmount || 0, r.paymentReferenceNumber || '']);
+      csvRows.push([r.fullName, r.age, r.gender, r.raceCategory || 'N/A', r.singletSize || 'N/A', r.finisherShirtSize || 'N/A', r.contactNumber, r.address || '', r.medicalConditionDetails || 'None', isPaid(r) ? 'Paid' : 'Under Review', r.finalAmount || 0, r.paymentReferenceNumber || '']);
     });
     const csvContent = csvRows.map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(",")).join("\n");
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
@@ -1702,6 +1741,8 @@ const firebaseConfig = {
   DOM.ageFilter?.addEventListener('change', () => renderTable());
   DOM.distanceFilter?.addEventListener('change', () => renderTable());
   DOM.paymentFilter?.addEventListener('change', () => renderTable());
+  DOM.singletFilter?.addEventListener('change', () => renderTable());   // NEW
+  DOM.shirtFilter?.addEventListener('change', () => renderTable());     // NEW
   DOM.clearFiltersBtn?.addEventListener('click', clearFilters);
   DOM.clearMedicalFiltersBtn?.addEventListener('click', clearMedicalFilters);
   DOM.clearPaymentFiltersBtn?.addEventListener('click', clearPaymentFilters);
